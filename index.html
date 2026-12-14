@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Typer</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#17214a;--mute:#66708f;--line:#c9d0e3;--go:#ffc21a;--ok:#147a52;--bad:#c22f4a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111730;--card:#1a2243;--ink:#eef1ff;--mute:#9ea8cc;--line:#34406b;--ok:#4fd19b;--bad:#ff7d93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:20px}
+h1{font:700 2.4rem 'Courier Prime',monospace;margin:0;border-bottom:8px solid var(--go)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:8px 14px}
+button{cursor:pointer}button.on,.primary{background:var(--go);border-color:var(--go);color:#17214a;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.grid button{padding:8px 0;line-height:1.2}.grid small{display:block;font-size:.7rem}
+#text{background:var(--card);border-radius:8px;padding:18px;font:1.35rem/1.9 'Courier Prime',monospace;height:9.2em;overflow:hidden;position:relative;cursor:text}
+.r{color:var(--ok)}.w{color:var(--bad);background:#c22f4a33}.cur{background:var(--go);color:#17214a}
+#typing{position:absolute;opacity:0;height:1px;width:1px}
+.stats{display:flex;gap:24px;margin:10px 0;font-weight:700}
+.lane{height:20px;border-bottom:2px dashed var(--line);position:relative;margin:4px 30px 8px 0}
+.lane span{position:absolute;left:0;transition:left .2s}
+canvas{width:100%;border-radius:6px;margin:12px 0}
+[hidden]{display:none!important}
+button,select,input{min-height:44px}
+button:not(:disabled){box-shadow:0 3px 0 var(--line)}button:not(:disabled):active{transform:translateY(3px);box-shadow:none}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:space-between;border-bottom:8px solid var(--go);padding-bottom:8px}
+header h1{border:0}.tools{display:flex;gap:6px}
+#dash{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:14px}#dash b{display:block;font:700 1.8rem 'Courier Prime',monospace}
+#spark{display:flex;gap:3px;align-items:end;height:48px}#spark i{width:8px;background:var(--go);border-radius:2px 2px 0 0}
+#bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:8px}#bar div{height:100%;width:0;background:var(--go)}
+#kb{margin:12px 0;user-select:none}.row{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
+.key{flex:1;max-width:52px;text-align:center;padding:6px 0;background:var(--card);border:1px solid var(--line);border-bottom-width:4px;border-radius:6px;font-family:'Courier Prime',monospace}
+.key.wide{max-width:260px}.key.next{background:var(--go);color:#17214a;border-color:#b88a00;font-weight:700}
+#hint{text-align:center;color:var(--mute);min-height:1.5em;margin:0}
+@media(max-width:520px){main{padding:12px}h1{font-size:1.9rem}nav button{flex:1;padding:8px}#text{font-size:1.15rem;padding:12px;height:7.6em}.stats{gap:12px;justify-content:space-between}.row{gap:2px}#result button{width:100%;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#welcome{font-size:1.3rem;font-weight:700;margin:16px 0 0}footer{text-align:center;color:var(--mute);border-top:2px solid var(--line);margin-top:28px;padding-top:12px;font-size:.9rem}
+header{justify-content:flex-start;align-items:center}
+#side{position:fixed;inset:0 auto 0 0;width:220px;padding:20px 14px;background:var(--card);border-right:2px solid var(--line);overflow-y:auto;z-index:2}
+#side nav,#side .tools{display:flex;flex-direction:column;gap:10px;margin:8px 0 24px}#side nav button{flex:none;text-align:left}
+@media(min-width:900px){body{padding-left:220px}#burger,#shade{display:none}}
+@media(max-width:899px){#side{transform:translateX(-100%);visibility:hidden;transition:.2s}body.open #side{transform:none;visibility:visible}body.open #shade{position:fixed;inset:0;background:#0007;z-index:1}}
+#toys{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:8px 0}
+.toy{display:flex;flex-direction:column;align-items:center;font-size:1.9rem;line-height:1.2;opacity:.65}
+.toy b{min-width:1.6em;padding:0 6px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:8px;font:700 1.1rem 'Courier Prime',monospace}
+.toy:first-child{font-size:3.6rem;opacity:1;animation:hop .3s}.toy:first-child b{background:var(--go);color:#17214a;font-size:1.8rem}
+.toy b.sp,.toy:first-child b.sp{font-size:.95rem;line-height:2}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.toy:first-child{animation:none}}
+#road{position:relative;height:96px;background:#3a3f52;border-block:5px solid var(--go);border-radius:6px;margin:8px 0;overflow:hidden}
+#stripes{position:absolute;left:0;right:0;bottom:16px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 32px,#0000 32px 64px)}
+#car{position:absolute;bottom:20px;left:3%;font-size:3rem;line-height:1;transform:scaleX(-1)}
+#speed{position:absolute;top:6px;right:10px;color:#fff}
+#road.slow{background:#8c2438}
+#certList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}#certList button{margin-right:8px}
+</style>
+</head>
+<body>
+<aside id="side" aria-label="Menu">
+<strong>Menu</strong>
+<nav>
+ <button data-mode="levels">Level game</button>
+ <button data-mode="words">Words test</button>
+ <button data-mode="sentences">Sentence test</button>
+ <button id="certsBtn">My certificates</button>
+</nav>
+<strong>Settings</strong>
+<div class="tools"><button id="theme">Theme</button><button id="sound"></button><button id="keys"></button></div>
+</aside>
+<div id="shade"></div>
+<main>
+<header><button id="burger" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button><h1>Max Typer</h1></header>
+<p id="welcome"></p>
+
+
+<section id="menu">
+ <div id="dash"></div>
+ <p id="info"></p>
+ <div id="levels" class="grid"></div>
+ <div id="setup">
+  <label>Time <select id="time"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></label>
+  <button class="primary" id="start">Start test</button>
+ </div>
+</section>
+
+<section id="certs" hidden>
+ <h2>My certificates</h2>
+ <p id="certsInfo"></p>
+ <div id="certList"></div>
+</section>
+
+<section id="play" hidden>
+ <h2 id="title"></h2>
+ <div id="race"><div class="lane"><span id="you">🚗</span></div><div class="lane"><span id="pacer">🤖</span></div></div>
+ <div class="stats"><span id="clock"></span><span id="wpm"></span><span id="acc"></span></div>
+ <div id="bar"><div></div></div>
+ <div id="road" hidden><span id="car">🏎️</span><div id="stripes"></div><b id="speed"></b></div>
+ <div id="toys" aria-hidden="true" hidden></div>
+ <div id="text"></div>
+ <input id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here">
+ <p>Tap the text and type. The timer starts with your first key. Press Tab to restart or Esc to go back.</p>
+ <div id="kb"></div><p id="hint"></p>
+ <button id="retry">Restart</button> <button class="back">Back</button>
+</section>
+
+<section id="result" hidden>
+ <h2 id="verdict"></h2>
+ <label>Name on certificate <input id="name" maxlength="30" placeholder="Your name"></label>
+ <p id="weak"></p><button id="drill">Practise weak keys</button>
+ <canvas id="cert" width="1200" height="850"></canvas>
+ <button class="primary" id="save">Download certificate</button>
+ <button id="next">Next level</button> <button id="again">Try again</button> <button class="back">Back</button>
+</section>
+<footer>© <span id="year"></span> KNK. All rights reserved.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let stars=store.get('mt-stars',{}), mode='levels', level=1, run, timer;
+$('name').value=store.get('mt-name','');
+
+const WORDS='the and you that was for are with his they this have from one had word but not what all were when your can said there use each which she how their will other about out many then them these some her would make like him into time has look two more write see number way could people than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world'.split(' ');
+const SENT=['The quick brown fox jumps over the lazy dog.','Practice a little every day and your speed will grow.','Keep your eyes on the screen, not on the keyboard.','A calm mind makes fewer mistakes than a rushed one.','She packed her bag and caught the early train home.','Good habits are built one small step at a time.','The rain stopped just before the match began.','Can you finish this line without looking down?','Our team shared fresh mango juice after the game.','Reading widely helps you learn new words quickly.'];
+const KEYS=['fj','dk','sl','a;','gh','ru','ei','wo','qp','ty','vm','c,','x.','zn','b'];
+
+const rand=a=>a[Math.random()*a.length|0];
+const many=(n,f)=>Array.from({length:n},f).join(' ');
+const target=l=>Math.round(8+l*.5);
+
+function levelText(l){
+  if(l<=30){
+    const i=Math.ceil(l/2)-1, all=KEYS.slice(0,i+1).join(''), fresh=KEYS[i];
+    return many(l%2?15:22,()=>Array.from({length:2+(Math.random()*3|0)},()=>rand(Math.random()<.5?fresh:all)).join(''));
+  }
+  if(l<=60) return many(20+(l-30>>1),()=>rand(WORDS));
+  if(l<=80) return many(l<71?3:4,()=>rand(SENT));
+  return many(20+(l-80),()=>{
+    const w=rand(WORDS), n=Math.random()*1000|0;
+    return rand([w,w[0].toUpperCase()+w.slice(1)+'!',String(n),`(${w})`,`#${n}`,`${w}@${rand(WORDS)}.com`,`${n}%`,`"${w}?"`]);
+  });
+}
+
+let history=store.get('mt-history',[]), sound=store.get('mt-sound',false), keys=store.get('mt-keys',true), weak=[], audio;
+const ROWS=['1234567890','qwertyuiop',"asdfghjkl;'",'zxcvbnm,./'];
+const FINGERS={'left little':'1qaz','left ring':'2wsx','left middle':'3edc','left index':'45rtfgvb','right index':'67yuhjnm','right middle':'8ik,','right ring':'9ol.','right little':"0p;/'"};
+const SHIFTED={'!':'1','@':'2','#':'3','%':'5','(':'9',')':'0','"':"'",'?':'/'};
+const cap=(k,label=k,wide='')=>`<span class="key ${wide}" data-k="${k}">${label}</span>`;
+$('kb').innerHTML=ROWS.map(r=>`<div class="row">${[...r].map(k=>cap(k)).join('')}</div>`).join('')+`<div class="row">${cap('shift','Shift')}${cap(' ','Space','wide')}</div>`;
+
+const TOYS=['🧸','🚂','🎈','🦆','🤖','🪁','🐘','🚀','🐵','⚽'];
+function toys(){
+  const on=mode==='levels'&&level<=30, at=run.typed.length;
+  $('toys').hidden=!on;
+  if(on)$('toys').innerHTML=[...run.text.slice(at,at+5)].map((c,i)=>`<span class="toy">${TOYS[(at+i)%TOYS.length]}<b${c===' '?' class="sp"':''}>${c===' '?'Space':c}</b></span>`).join('');
+}
+
+// Car speed follows the correct keys typed in the last 3 seconds.
+function drive(){
+  const r=run;
+  let last=performance.now(), road=0;
+  r.hits=[]; r.speed=0; r.slowUntil=0;
+  const frame=now=>{
+    if(run!==r||r.done)return;
+    const dt=Math.min(.1,Math.max(0,(now-last)/1000)); last=now;
+    r.hits=r.hits.filter(t=>now-t<3000);
+    r.speed+=(r.hits.length*4-r.speed)*Math.min(1,dt*3);
+    road-=r.speed*dt*8;
+    $('stripes').style.backgroundPositionX=road+'px';
+    $('car').style.left=3+Math.min(1,r.speed/80)*80+'%';
+    $('speed').textContent=now<r.slowUntil?'Mistake! Slowing down':Math.round(r.speed)+' WPM now';
+    $('road').classList.toggle('slow',now<r.slowUntil);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function guide(){
+  toys();
+  const c=run.text[run.typed.length]||'', k=SHIFTED[c]||c.toLowerCase(), up=c in SHIFTED||c!==c.toLowerCase();
+  document.querySelectorAll('.key').forEach(e=>e.classList.toggle('next',e.dataset.k===k||(up&&e.dataset.k==='shift')));
+  const f=Object.keys(FINGERS).find(n=>FINGERS[n].includes(k));
+  $('hint').textContent=!keys||!c?'':k===' '?'Space: use your thumb':f?`${up?'Shift + ':''}${k.toUpperCase()}: ${f} finger`:'';
+  $('kb').hidden=!keys;
+}
+
+function beep(ok){
+  if(!sound)return;
+  audio??=new AudioContext();
+  const o=audio.createOscillator(), g=audio.createGain();
+  o.frequency.value=ok?660:180; g.gain.value=.04;
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+.04);
+}
+
+function dash(){
+  const best=Math.max(0,...history.map(h=>h.wpm)), total=Object.values(stars).reduce((a,b)=>a+b,0);
+  $('dash').innerHTML=history.length?`<div><b>${best}</b>best WPM</div><div><b>${Object.keys(stars).length}/100</b>levels cleared</div><div><b>${total}★</b>stars</div><div><div id="spark">${history.slice(-12).map(h=>`<i style="height:${Math.max(6,h.wpm/(best||1)*100)}%" title="${h.wpm} WPM"></i>`).join('')}</div>recent speed</div>`:'Finish a round to see your best speed and progress here.';
+}
+
+function labels(){$('sound').textContent=sound?'Sound on':'Sound off';$('keys').textContent=keys?'Hide keys':'Show keys'}
+const theme=t=>{document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Light mode':'Dark mode'};
+theme(store.get('mt-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);store.set('mt-theme',t)};
+$('sound').onclick=()=>{sound=!sound;store.set('mt-sound',sound);labels()};
+$('keys').onclick=()=>{keys=!keys;store.set('mt-keys',keys);labels();if(run){guide();if(!run.done)$('typing').focus()}};
+labels();
+
+function greet(){
+  const h=new Date().getHours(), n=$('name').value.trim();
+  const g=h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<21?'Good evening':'Hello, night typist';
+  $('welcome').textContent=`${g}${n?', '+n:''}! Welcome to Max Typer.`;
+}
+$('year').textContent=new Date().getFullYear();
+
+let hard=store.get('mt-hard',{});
+const hardest=()=>Object.keys(hard).sort((a,b)=>hard[b]-hard[a]).slice(0,5);
+
+// Adds the user's difficult words to a level, twice each.
+function withPractice(text,l){
+  const known=KEYS.slice(0,Math.ceil(l/2)).join('');
+  const extra=hardest().filter(w=>l>30||[...w].every(c=>known.includes(c))).flatMap(w=>[w,w]);
+  if(!extra.length)return text;
+  if(l>60&&l<=80)return text+' '+extra.join(' ');
+  const out=text.split(' ');
+  extra.forEach(w=>out.splice(Math.random()*(out.length+1)|0,0,w));
+  return out.join(' ');
+}
+
+// A mistake adds a word to the list; typing it cleanly removes it gradually.
+function learn(){
+  for(const x of run.text.matchAll(/\S+/g)){
+    const w=x[0], from=x.index, to=from+w.length;
+    if([...w].some((c,i)=>run.bad.has(from+i)))hard[w]=Math.min((hard[w]||0)+2,6);
+    else if(to<=run.typed.length&&hard[w]&&--hard[w]<=0)delete hard[w];
+  }
+  store.set('mt-hard',hard);
+}
+
+let certs=store.get('mt-certs',[]);
+function showCerts(){
+  clearInterval(timer); run=null; show('certs');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='certsBtn'));
+  $('certsInfo').textContent=certs.length?'Your latest 50 certificates are kept in this browser.':'No certificates yet. Finish a level or test to earn one.';
+  $('certList').innerHTML='';
+  certs.forEach(item=>{
+    const card=document.createElement('div'), pic=document.createElement('canvas'), get=document.createElement('button'), del=document.createElement('button');
+    pic.width=1200; pic.height=850;
+    certificate(item.r,pic,item.name);
+    get.textContent='Download';
+    get.onclick=()=>{const a=document.createElement('a');a.download=`max-typer-certificate-${item.id}.png`;a.href=pic.toDataURL();a.click()};
+    del.textContent='Delete';
+    del.onclick=()=>{
+      if(del.textContent==='Delete'){del.textContent='Tap again to delete';return}
+      certs=certs.filter(x=>x.id!==item.id);store.set('mt-certs',certs);showCerts();
+    };
+    card.append(pic,get,del);
+    $('certList').append(card);
+  });
+}
+
+function drillText(){
+  const pool=WORDS.filter(w=>weak.some(k=>w.includes(k)));
+  return many(20,()=>pool.length&&Math.random()<.7?rand(pool):Array.from({length:3},()=>rand(weak)).join(''));
+}
+
+function show(id){['menu','play','result','certs'].forEach(s=>$(s).hidden=s!==id)}
+
+function menu(){
+  clearInterval(timer); run=null; show('menu'); if(mode==='drill')mode='levels'; dash(); greet();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  const lv=mode==='levels';
+  $('levels').hidden=!lv; $('setup').hidden=lv;
+  $('info').textContent=lv?'Beat the robot with 90% accuracy or better to unlock the next level.':mode==='words'?'Type as many common words as you can before time runs out.':'Type full sentences with correct capitals and punctuation.';
+  $('levels').innerHTML='';
+  for(let l=1;l<=100;l++){
+    const b=document.createElement('button');
+    b.innerHTML=`${l}<small>${'★'.repeat(stars[l]||0)||'&nbsp;'}</small>`;
+    b.disabled=l>1&&!stars[l-1];
+    b.onclick=()=>{level=l;start()};
+    $('levels').append(b);
+  }
+}
+
+function start(){
+  clearInterval(timer);
+  const lv=mode==='levels';
+  const text=mode==='drill'?drillText():lv?withPractice(levelText(level),level):mode==='words'?many(500,()=>rand(WORDS)):many(70,()=>rand(SENT));
+  run={text,typed:'',keys:0,errors:0,began:0,secs:lv||mode==='drill'?0:+$('time').value,miss:{},bad:new Set(),done:false};
+  show('play');
+  $('race').hidden=!lv;
+  $('title').textContent=lv?`Level ${level} – beat ${target(level)} WPM`:mode==='drill'?'Weak key drill':mode==='words'?'Words test':'Sentence test';
+  $('text').innerHTML='';
+  for(const c of text){const s=document.createElement('span');s.textContent=c;$('text').append(s)}
+  $('text').scrollTop=0;
+  $('typing').value='';
+  paint(0); update();
+  $('road').hidden=mode!=='sentences';
+  if(mode==='sentences')drive();
+  $('typing').focus();
+}
+
+function paint(from){
+  const sp=$('text').children, t=run.typed;
+  for(let i=Math.max(0,from-1);i<Math.min(sp.length,Math.max(from,t.length)+30);i++)
+    sp[i].className=i<t.length?(t[i]===run.text[i]?'r':'w'):i===t.length?'cur':'';
+  const c=sp[t.length];
+  guide();
+  $('bar').firstChild.style.width=t.length/run.text.length*100+'%';
+  $('bar').hidden=!!run.secs;
+  if(c)$('text').scrollTop=Math.max(0,c.offsetTop-70);
+}
+
+function metrics(){
+  const elapsed=run.began?(Date.now()-run.began)/1000:0;
+  const good=[...run.typed].filter((c,i)=>c===run.text[i]).length;
+  const wpm=elapsed>0?Math.round(good/5/(Math.max(elapsed,1)/60)):0;
+  const acc=run.keys?Math.floor((run.keys-run.errors)/run.keys*100):100;
+  return{elapsed,good,wpm,acc};
+}
+
+function update(){
+  const m=metrics();
+  $('clock').textContent=run.secs?`${Math.max(0,Math.ceil(run.secs-m.elapsed))}s left`:`${Math.floor(m.elapsed)}s`;
+  $('wpm').textContent=m.wpm+' WPM';
+  $('acc').textContent=m.acc+'% accuracy';
+  $('you').style.left=m.good/run.text.length*100+'%';
+  $('pacer').style.left=Math.min(100,m.elapsed/60*target(level)*5/run.text.length*100)+'%';
+  if(run.secs&&m.elapsed>=run.secs)finish();
+}
+
+$('typing').addEventListener('input',e=>{
+  if(!run||run.done)return;
+  const old=run.typed, val=e.target.value.slice(0,run.text.length);
+  if(!run.began){run.began=Date.now();timer=setInterval(update,200)}
+  let i=0; while(i<old.length&&old[i]===val[i])i++;
+  for(let j=i;j<val.length;j++){run.keys++;const ok=val[j]===run.text[j];if(!ok){run.errors++;run.bad.add(j);const x=run.text[j].toLowerCase();if(x!==' ')run.miss[x]=(run.miss[x]||0)+1}beep(ok);if(run.hits){const t=performance.now();if(ok)run.hits.push(t);else{run.speed*=.4;run.hits.splice(0,Math.ceil(run.hits.length/2));run.slowUntil=t+700}}}
+  run.typed=val; paint(i); update();
+  if(!run.done&&val.length===run.text.length)finish();
+});
+$('typing').addEventListener('paste',e=>e.preventDefault());
+$('text').onclick=()=>$('typing').focus();
+
+function finish(){
+  run.done=true; clearInterval(timer);
+  const m=metrics();
+  const lv=mode==='levels';
+  const passed=lv&&m.acc>=90&&m.wpm>=target(level);
+  if(passed){
+    const s=m.acc>=98?3:m.acc>=95?2:1;
+    stars[level]=Math.max(s,stars[level]||0);
+    store.set('mt-stars',stars);
+  }
+  if(run.keys>=20){history=[...history,{wpm:m.wpm,acc:m.acc}].slice(-30);store.set('mt-history',history)}
+  weak=Object.keys(run.miss).sort((a,b)=>run.miss[b]-run.miss[a]).slice(0,4);
+  $('weak').textContent=weak.length?`Keys you missed most: ${weak.map(k=>k.toUpperCase()).join('  ')}`:'';
+  if(hardest().length)$('weak').textContent+=` Your next level will practise: ${hardest().join(', ')}`;
+  $('drill').hidden=!weak.length;
+  learn();
+  const grade=m.acc>=95&&m.wpm>=50?'Gold':m.acc>=92&&m.wpm>=35?'Silver':m.acc>=88&&m.wpm>=20?'Bronze':'Participation';
+  run.result={...m,grade,passed,date:new Date().toLocaleDateString(),
+    test:lv?`Level ${level}${passed?' (passed)':' (not yet passed)'}`:mode==='drill'?'a weak key drill':mode==='words'?`Words test, ${run.secs}s`:`Sentence test, ${run.secs}s`};
+  show('result');
+  $('verdict').textContent=!lv?`${grade} performance`:passed?'You beat the robot!':`Not yet. You need ${target(level)} WPM and 90% accuracy.`;
+  $('next').hidden=!passed||level===100;
+  certificate();
+  if(run.keys>=20){
+    run.certId=Date.now();
+    certs=[{id:run.certId,name:$('name').value,r:run.result},...certs].slice(0,50);
+    store.set('mt-certs',certs);
+  }
+}
+
+function certificate(r=run.result,canvas=$('cert'),name=$('name').value){
+  const c=canvas.getContext('2d');
+  const navy='#17214a', hues=['#ff5d73','#ff9f1c','#ffc21a','#2ec4b6','#3a86ff','#8b5cf6'];
+  const medal={Gold:['#ffd447','#b8860b'],Silver:['#dfe4ee','#76819a'],Bronze:['#e9a66a','#8a4b1f'],Participation:['#7fd8ce','#14796f']}[r.grade];
+  const text=(t,x,y,size,col=navy,font="'Atkinson Hyperlegible', sans-serif",weight='',max=1000)=>{c.fillStyle=col;c.font=`${weight} ${size}px ${font}`;c.fillText(t,x,y,max)};
+  const box=(x,y,w,h,rad,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,rad);c.fill()};
+  const circle=(x,y,rad,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,rad,0,7);c.fill()};
+  const serif='Georgia, serif', mono="'Courier Prime', monospace";
+  c.textAlign='center';
+
+  // Rainbow frame and paper
+  const g=c.createLinearGradient(0,0,1200,850);
+  hues.forEach((h,i)=>g.addColorStop(i/(hues.length-1),h));
+  c.fillStyle=g;c.fillRect(0,0,1200,850);
+  box(28,28,1144,794,26,'#fffdf8');
+  c.strokeStyle=navy;c.lineWidth=2;c.strokeRect(46,46,1108,758);
+  [[90,90],[1110,90],[90,760],[1110,760]].forEach(([x,y],i)=>{circle(x,y,24,hues[i]);circle(x,y,9,'#fffdf8')});
+  for(let i=0;i<36;i++){const x=i%2?90+(i*37)%120:990+(i*53)%120,y=140+(i*89)%250;box(x,y,9,9,i%3?2:5,hues[i%6])}
+
+  // Title on keycaps
+  [...'MAX TYPER'].forEach((k,i)=>{
+    if(k===' ')return;
+    const x=276+i*72;
+    box(x,76,64,68,12,navy);box(x,70,64,66,12,hues[i%6]);
+    text(k,x+32,116,40,navy,mono,'bold');
+  });
+  text('Certificate of Performance',600,212,54,navy,serif,'bold');
+  text('proudly presented to',600,256,26,'#66708f',serif,'italic');
+  text(name.trim()||'Typing Learner',600,338,72,navy,serif,'italic bold',800);
+  box(300,360,600,6,3,g);
+  text('for completing '+r.test,600,410,30,navy,undefined,'',760);
+
+  // Speed and accuracy dials
+  const dial=(x,value,part,label,col)=>{
+    c.lineWidth=20;c.lineCap='round';
+    [['#e4e8f4',1],[col,Math.max(.01,Math.min(1,part))]].forEach(([colour,n])=>{
+      c.strokeStyle=colour;c.beginPath();c.arc(x,560,100,Math.PI*.75,Math.PI*(.75+1.5*n));c.stroke();
+    });
+    text(value,x,575,58,navy,mono,'bold',150);
+    text(label,x,665,24,'#66708f');
+  };
+  dial(260,r.wpm,r.wpm/80,'words per minute','#3a86ff');
+  dial(940,r.acc+'%',r.acc/100,'accuracy','#2ec4b6');
+
+  // Award medal with ribbons
+  [[-1,'#ff5d73'],[1,'#3a86ff']].forEach(([d,col])=>{
+    c.fillStyle=col;c.beginPath();
+    [[d*10,590],[d*70,570],[d*120,720],[d*85,705],[d*62,740]].forEach(([x,y])=>c.lineTo(600+x,y));
+    c.fill();
+  });
+  for(let i=0;i<20;i++)circle(600+Math.cos(i*Math.PI/10)*100,545+Math.sin(i*Math.PI/10)*100,19,medal[1]);
+  circle(600,545,102,medal[1]);circle(600,545,86,medal[0]);
+  text('★',600,520,44,navy);
+  text(r.grade,600,568,32,navy,serif,'bold',145);
+  text('award',600,600,22,navy,serif);
+
+  text(r.date,240,752,26);text('Date',240,784,18,'#66708f');
+  text('KNK',960,752,32,navy,serif,'italic bold');text('Max Typer team',960,784,18,'#66708f');
+  c.fillStyle=navy;c.fillRect(150,762,180,2);c.fillRect(870,762,180,2);
+}
+
+document.fonts?.ready.then(()=>{if(run?.result)certificate()});
+$('name').oninput=()=>{store.set('mt-name',$('name').value);certificate();
+  const saved=certs.find(x=>x.id===run?.certId);
+  if(saved){saved.name=$('name').value;store.set('mt-certs',certs)}};
+$('save').onclick=()=>{const a=document.createElement('a');a.download='max-typer-certificate.png';a.href=$('cert').toDataURL();a.click()};
+$('next').onclick=()=>{level++;start()};
+$('again').onclick=$('retry').onclick=start;
+$('start').onclick=start;
+document.querySelectorAll('.back').forEach(b=>b.onclick=menu);
+$('certsBtn').onclick=showCerts;
+document.querySelectorAll('nav button[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;menu()});
+const drawer=open=>{document.body.classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)};
+$('burger').onclick=()=>drawer(true);
+$('shade').onclick=()=>drawer(false);
+$('side').addEventListener('click',e=>{if(e.target.closest('nav button'))drawer(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+$('drill').onclick=()=>{mode='drill';start()};
+addEventListener('keydown',e=>{
+  if($('play').hidden)return;
+  if(e.key==='Escape')menu();
+  if(e.key==='Tab'&&!e.shiftKey&&e.target===$('typing')){e.preventDefault();start()}
+});
+menu();
+</script>
+</body>
+</html>
