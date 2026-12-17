@@ -157,6 +157,16 @@ header .themeBtn{margin-left:auto}
 #text{font-weight:500;font-size:1.3rem;line-height:2;letter-spacing:.01em;font-variant-ligatures:none}
 #text .cur{border-radius:4px}
 @media(max-width:520px){#text{font-size:1.1rem}}
+#text .w{color:#fff;background:#d92d4f;border-radius:4px;text-decoration:underline wavy #ffd0d8}
+#text.shake{animation:shake .25s}@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+#errs{color:var(--bad)}#miss{min-height:1.5em;margin:0 0 4px;color:var(--bad);font-weight:700}
+#report{margin:14px 0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+#report .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+#report .tiles div{text-align:center;padding:8px;border:1px solid var(--line);border-radius:12px;font-size:.8rem}
+#report .tiles b{display:block;font-size:1.5rem}
+#report svg{width:100%;height:auto}#report svg text{fill:var(--mute);font-size:12px}
+#report .bar{display:flex;align-items:center;gap:8px;margin:4px 0}#report .bar i{height:12px;border-radius:6px;background:#d92d4f}
+@media(prefers-reduced-motion:reduce){#text.shake{animation:none}}
 </style>
 <meta name="google-site-verification" content="cGYD7NaeC_w1YXVlUCr4SqcmF0K5LBxsDVSd6h1t6_w" />
 </head>
@@ -168,7 +178,7 @@ header .themeBtn{margin-left:auto}
 <div class="glass">
 <h2>Max Typer</h2>
 <p id="typed" aria-label="Learn to type faster, one level at a time."></p>
-<div class="pic"><svg viewBox="0 0 420 180" role="img" aria-label="Three students typing on laptops"><g transform="translate(10)"><path d="M20 150q0-55 45-55t45 55z" fill="#8b5cf6"/><circle cx="65" cy="62" r="30" fill="#c98e62"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#1d1620"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(145)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff3d71"/><circle cx="65" cy="62" r="30" fill="#e8b48a"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#3a2317"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(280)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff9f1c"/><circle cx="65" cy="62" r="30" fill="#a86f4c"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#111"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><rect y="152" width="420" height="12" rx="6" fill="#8b7cf6"/></svg><img src="students.jpg" alt="Students typing" onload="this.previousElementSibling.remove();this.hidden=false" hidden></div>
+<div class="pic"><svg viewBox="0 0 420 180" role="img" aria-label="Three students typing on laptops"><g transform="translate(10)"><path d="M20 150q0-55 45-55t45 55z" fill="#8b5cf6"/><circle cx="65" cy="62" r="30" fill="#c98e62"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#1d1620"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(145)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff3d71"/><circle cx="65" cy="62" r="30" fill="#e8b48a"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#3a2317"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(280)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff9f1c"/><circle cx="65" cy="62" r="30" fill="#a86f4c"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#111"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><rect y="152" width="420" height="12" rx="6" fill="#8b7cf6"/></svg></div>
 <ul><li><b data-n="100">0</b>levels</li><li><b data-n="3">0</b>game modes</li><li><b>🏅</b>certificates</li></ul>
 <button class="primary" id="enter">Start typing</button>
 </div>
@@ -210,7 +220,8 @@ header .themeBtn{margin-left:auto}
 <section id="play" hidden>
  <h2 id="title"></h2>
  <div id="race"><div class="lane"><span id="you">🚗</span></div><div class="lane"><span id="pacer">🤖</span></div></div>
- <div class="stats"><span id="clock"></span><span id="wpm"></span><span id="acc"></span></div>
+ <div class="stats"><span id="clock"></span><span id="wpm"></span><span id="acc"></span><span id="errs"></span></div>
+ <p id="miss" role="status"></p>
  <div id="bar"><div></div></div>
  <div id="road" hidden><span id="car"><svg viewBox="0 0 100 40" width="96" height="38"><path d="M2 30V18l14-3 16-12h24l16 13 24 5v9z" fill="#ff3d71"/><path d="M34 6h9v10H22zM47 6h8l11 10H47z" fill="#bff6ff"/><path d="M0 10h14v5H0z" fill="#ffc21a"/><g fill="#111" stroke="#ddd" stroke-width="3"><circle cx="24" cy="31" r="7.5"/><circle cx="76" cy="31" r="7.5"/></g></svg></span><div id="stripes"></div><b id="speed"></b></div>
  <div id="toys" aria-hidden="true" hidden></div>
@@ -224,6 +235,7 @@ header .themeBtn{margin-left:auto}
 <section id="result" hidden>
  <h2 id="verdict"></h2>
  <label>Name on certificate <input id="name" maxlength="30" placeholder="Your name"></label>
+ <div id="report"></div>
  <p id="weak"></p><button id="drill">Practise weak keys</button>
  <canvas id="cert" width="1200" height="850"></canvas>
  <button class="primary" id="save">Download certificate</button>
@@ -420,7 +432,7 @@ function start(){
   clearInterval(timer);
   const lv=mode==='levels';
   const text=mode==='drill'?drillText():lv?withPractice(levelText(level),level):mode==='words'?many(500,()=>rand(WORDS)):many(70,sentence);
-  run={text,typed:'',keys:0,errors:0,began:0,secs:lv||mode==='drill'?0:+$('time').value,miss:{},bad:new Set(),done:false};
+  run={text,typed:'',keys:0,errors:0,began:0,secs:lv||mode==='drill'?0:+$('time').value,miss:{},log:[],bad:new Set(),done:false};
   show('play');
   $('race').hidden=!lv;
   $('title').textContent=lv?`Level ${level} – beat ${target(level)} WPM`:mode==='drill'?'Weak key drill':mode==='words'?'Words test':'Sentence test';
@@ -428,7 +440,7 @@ function start(){
   for(const c of text){const s=document.createElement('span');s.textContent=c;$('text').append(s)}
   $('text').scrollTop=0;
   $('typing').value='';
-  paint(0); update();
+  $('miss').textContent=''; paint(0); update();
   const racing=mode==='sentences'||mode==='words';
   $('road').hidden=!racing;
   if(racing)drive();
@@ -461,6 +473,8 @@ function update(){
   $('acc').textContent=m.acc+'% accuracy';
   $('you').style.left=m.good/run.text.length*100+'%';
   $('pacer').style.left=Math.min(100,m.elapsed/60*target(level)*5/run.text.length*100)+'%';
+  $('errs').textContent=run.errors+(run.errors===1?' error':' errors');
+  if(Math.floor(m.elapsed)>run.log.length)run.log.push({wpm:m.wpm,keys:run.keys});
   if(run.secs&&m.elapsed>=run.secs)finish();
 }
 
@@ -469,16 +483,41 @@ $('typing').addEventListener('input',e=>{
   const old=run.typed, val=e.target.value.slice(0,run.text.length);
   if(!run.began){run.began=Date.now();timer=setInterval(update,200)}
   let i=0; while(i<old.length&&old[i]===val[i])i++;
-  for(let j=i;j<val.length;j++){run.keys++;const ok=val[j]===run.text[j];if(!ok){run.errors++;run.bad.add(j);const x=run.text[j].toLowerCase();if(x!==' ')run.miss[x]=(run.miss[x]||0)+1}beep(ok);if(run.hits){const t=performance.now();if(ok)run.hits.push(t);else{run.speed*=.4;run.hits.splice(0,Math.ceil(run.hits.length/2));run.slowUntil=t+700}}}
+  for(let j=i;j<val.length;j++){run.keys++;const ok=val[j]===run.text[j];if(!ok){run.errors++;run.bad.add(j);const x=run.text[j].toLowerCase();if(x!==' ')run.miss[x]=(run.miss[x]||0)+1}beep(ok);const note=$('miss');if(ok)note.textContent='';else{const show=ch=>ch===' '?'Space':ch;note.textContent=`Wrong key: you typed “${show(val[j])}”, expected “${show(run.text[j])}”`;const box=$('text');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}if(run.hits){const t=performance.now();if(ok)run.hits.push(t);else{run.speed*=.4;run.hits.splice(0,Math.ceil(run.hits.length/2));run.slowUntil=t+700}}}
   run.typed=val; paint(i); update();
   if(!run.done&&val.length===run.text.length)finish();
 });
 $('typing').addEventListener('paste',e=>e.preventDefault());
 $('text').onclick=()=>$('typing').focus();
 
+function report(m){
+  const wrong=m.typed-m.good, mins=Math.max(m.elapsed,1)/60;
+  const per=run.log.map((p,i)=>(p.keys-(run.log[i-1]?.keys||0))*12);
+  const avg=per.reduce((a,b)=>a+b,0)/(per.length||1);
+  const sd=Math.sqrt(per.reduce((a,b)=>a+(b-avg)**2,0)/(per.length||1));
+  const steady=per.length>2&&avg?Math.max(0,Math.round(100-sd/avg*100))+'%':'–';
+  const tiles=[[m.wpm,'WPM'],[Math.round(run.keys/5/mins),'raw WPM'],[m.acc+'%','accuracy'],[steady,'consistency'],[m.good,'correct characters'],[run.errors,'wrong key presses'],[wrong,'left uncorrected'],[Math.round(m.elapsed)+'s','time']];
+  let html='<h3>Performance report</h3><div class="tiles">'+tiles.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')+'</div>';
+  if(run.log.length>1){
+    const top=Math.max(10,...run.log.map(p=>p.wpm)), n=run.log.length-1;
+    const pts=run.log.map((p,i)=>`${40+i/n*550},${140-p.wpm/top*120}`).join(' ');
+    html+=`<h4>Average speed over time</h4><svg viewBox="0 0 600 165" role="img" aria-label="Speed over time"><path d="M40 20V140H590" fill="none" stroke="currentColor" opacity=".3"/><polyline points="${pts}" fill="none" stroke="#22d3ee" stroke-width="3"/><text x="4" y="24">${top}</text><text x="20" y="144">0</text><text x="40" y="160">1s</text><text x="560" y="160">${n+1}s</text></svg>`;
+  }
+  const keysMissed=Object.entries(run.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(keysMissed.length)html+='<h4>Most missed keys</h4>'+keysMissed.map(([k,c])=>`<div class="bar"><b>${k.replace(/[&<>]/g,'?').toUpperCase()}</b><i style="width:${c/keysMissed[0][1]*60}%"></i>${c}</div>`).join('');
+  const prior=history.slice(-10);
+  if(prior.length){
+    const diff=m.wpm-Math.round(prior.reduce((a,h)=>a+h.wpm,0)/prior.length);
+    html+=`<p>Compared with your last ${prior.length} round(s): <b>${diff>=0?'+':''}${diff} WPM</b></p>`;
+  }
+  $('report').innerHTML=html;
+}
+
 function finish(){
   run.done=true; clearInterval(timer);
   const m=metrics();
+  m.typed=run.typed.length;
+  report(m);
   const lv=mode==='levels';
   const passed=lv&&m.acc>=90&&m.wpm>=target(level);
   if(passed){
