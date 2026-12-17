@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knk01022008-cmd.github.io/Max_Typer/sitemap.xml
