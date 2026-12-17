@@ -6,7 +6,7 @@
 <title>Max Typer - Free Typing Practice Game and Speed Test</title>
 <meta name="description" content="Typing game with 100 levels, speed tests and certificates.">
 
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#17214a;--mute:#66708f;--line:#c9d0e3;--go:#ffc21a;--ok:#147a52;--bad:#c22f4a}
 :root[data-theme=dark]{color-scheme:dark;--bg:#111730;--card:#1a2243;--ink:#eef1ff;--mute:#9ea8cc;--line:#34406b;--ok:#4fd19b;--bad:#ff7d93}
@@ -61,12 +61,120 @@ header{justify-content:flex-start;align-items:center}
 #speed{position:absolute;top:6px;right:10px;color:#fff}
 #road.slow{background:#8c2438}
 #certList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}#certList button{margin-right:8px}
+
+:root{--bg:#eef0ff;--card:#ffffffb3;--line:#8b7cf655}
+:root[data-theme=dark]{--bg:#0b0d1f;--card:#1b1f45a6;--line:#8b7cf666}
+body{min-height:100vh;background:radial-gradient(60vmax at 0 0,#8b5cf655,#0000 60%),radial-gradient(55vmax at 100% 30%,#22d3ee44,#0000 60%),radial-gradient(50vmax at 30% 100%,#ff3d7133,#0000 60%),var(--bg);background-attachment:fixed}
+main{max-width:920px}
+h1,h2,#side .brand,#dash b{font-family:Orbitron,sans-serif}
+h1,#side .brand{background:linear-gradient(90deg,#8b5cf6,#ff3d71,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#side,header{background:var(--card);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border:1px solid var(--line)}
+#side{z-index:20}
+header{position:sticky;top:8px;z-index:10;border-radius:16px;padding:8px 12px}
+button,select,input{border-radius:12px}
+button:not(:disabled){transition:transform .15s,box-shadow .15s}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 18px #8b5cf666}
+#dash>div,#text,#setup{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #0002}
+#dash>div,#setup{padding:14px 18px}
+#dash>div{flex:1 1 130px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+#road{height:100px;background:linear-gradient(#14162e,#33365a);border:0;border-bottom:5px solid #22d3ee;border-radius:16px;box-shadow:0 0 24px #8b5cf666}
+#car{left:0;transform:none;bottom:18px;filter:drop-shadow(-8px 0 6px #ff3d7199)}
+#shade{z-index:19}
+@media(min-width:900px){
+body{padding-left:0}
+#side{position:sticky;inset:auto;top:10px;width:auto;max-width:1100px;margin:10px auto;display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:20px;overflow:visible;flex-wrap:wrap}
+#side>strong:not(.brand){display:none}
+#side nav,#side .tools{flex-direction:row;margin:0;gap:6px}
+#side nav{margin-right:auto;margin-left:12px}
+#side button{padding:6px 10px;font-size:.9rem;white-space:nowrap}
+header{display:none}
+}
+@media(max-width:899px){body.open #shade{z-index:19}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(5,1fr)}#road{height:84px}#setup{display:grid;gap:10px}#setup select{width:100%}}
+@media(max-width:600px) and (pointer:coarse){#kb,#hint,#keys{display:none!important}}
+
+/* liquid glass navbar */
+#side,header{--mx:30%;--my:0%;background:radial-gradient(180px circle at var(--mx) var(--my),#ffffff66,#0000 70%),linear-gradient(135deg,#ffffff59,#ffffff14 45%,#8b5cf626);backdrop-filter:blur(14px) saturate(220%) brightness(1.08);-webkit-backdrop-filter:blur(14px) saturate(220%) brightness(1.08);border:1px solid #ffffff80;box-shadow:inset 0 2px 1px #ffffffb3,inset 0 -3px 8px #8b5cf640,inset 8px 0 16px #22d3ee1f,inset -8px 0 16px #ff3d711f,0 12px 32px #1a1f5033}
+:root[data-theme=dark] #side,:root[data-theme=dark] header{background:radial-gradient(180px circle at var(--mx) var(--my),#ffffff33,#0000 70%),linear-gradient(135deg,#ffffff24,#ffffff08 45%,#8b5cf633);border-color:#ffffff38;box-shadow:inset 0 1px 1px #ffffff80,inset 0 -3px 10px #8b5cf666,0 12px 32px #0008}
+#side button,#burger{border-radius:99px;background:#ffffff1f;border:1px solid #ffffff66;box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -2px 6px #8b5cf633}
+#side button:not(:disabled):hover{box-shadow:inset 0 1px 2px #fff,0 6px 16px #8b5cf659;transform:scale(1.05)}
+#side button:not(:disabled):active{transform:scale(.94,.9)}
+#side button{transition:transform .35s cubic-bezier(.3,1.8,.5,1),background .2s}
+#side button.on{background:linear-gradient(180deg,#ffe38ae6,#ffc21ab3);border-color:#fff9}
+@media(min-width:900px){#side{border-radius:99px}}
+@media(max-width:899px){#side{border-radius:0 28px 28px 0}header{border-radius:99px}}
+
+#cover{position:fixed;inset:0;z-index:50;display:flex;overflow:auto;padding:16px;background:linear-gradient(135deg,#1b1147,#0b1d3f 55%,#3a0f38);color:#fff;transition:opacity .5s,visibility .5s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover>i{position:fixed;width:48vmax;height:48vmax;filter:blur(30px);opacity:.75;background:#8b5cf6;top:-12vmax;left:-10vmax;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:flow 14s linear infinite}
+#cover>i:nth-child(2){background:#22d3ee;top:auto;left:auto;right:-14vmax;bottom:-16vmax;animation-duration:19s;animation-direction:reverse}
+#cover>i:nth-child(3){background:#ff3d71;width:30vmax;height:30vmax;top:50%;left:8%;animation-duration:11s}
+@keyframes flow{50%{border-radius:63% 37% 40% 60%/55% 60% 40% 45%;scale:1.15}to{rotate:360deg}}
+#cover .glass{position:relative;margin:auto;width:min(100%,560px);text-align:center;padding:28px 20px;border-radius:36px;background:linear-gradient(135deg,#ffffff38,#ffffff0d);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffff66;box-shadow:inset 0 2px 1px #ffffff99,0 24px 60px #0007}
+#cover h2{font:900 clamp(2.2rem,11vw,3.8rem)/1.1 Orbitron,sans-serif;margin:0;text-shadow:0 0 24px #8b5cf6}
+#cover svg,#cover img{width:100%;max-height:38vh;object-fit:cover;border-radius:22px;margin:8px 0 16px}
+#enter{border-radius:99px;font-size:1.15rem;padding:12px 36px}
+@media(prefers-reduced-motion:reduce){#cover>i{animation:none}}
+#cover::before{content:"";position:fixed;inset:auto -50% 0;height:45%;background:repeating-linear-gradient(90deg,#22d3ee55 0 1px,#0000 1px 60px),repeating-linear-gradient(#22d3ee55 0 1px,#0000 1px 40px);transform:perspective(300px) rotateX(60deg);transform-origin:bottom;animation:grid 2s linear infinite}
+@keyframes grid{to{background-position:0 40px}}
+#cover kbd{position:fixed;bottom:-60px;width:46px;height:46px;display:grid;place-items:center;font:700 1.2rem Orbitron,sans-serif;border-radius:12px;background:#ffffff1f;border:1px solid #fff6;box-shadow:inset 0 1px 1px #fff9,0 5px 0 #8b5cf6aa;animation:rise 14s linear infinite}
+@keyframes rise{to{translate:0 -115vh;rotate:360deg}}
+#cover .glass{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;animation:enter .9s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes enter{from{opacity:0;translate:0 60px;scale:.9}}
+#cover h2{background:linear-gradient(90deg,#fff,#22d3ee,#ff3d71,#ffc21a,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300%}}
+#typed{min-height:3em;font:1.1rem 'Courier Prime',monospace}#typed::after{content:"▌";color:#ffc21a}
+#cover ul{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+#cover li{flex:1;padding:8px 4px;border-radius:16px;background:#ffffff1a;border:1px solid #fff4;font-size:.8rem}
+#cover li b{display:block;font:700 1.4rem Orbitron,sans-serif}
+#enter{box-shadow:0 0 28px #ffc21a99!important}
+#cover.gone{scale:1.15}#cover{transition:.6s}
+@media(prefers-reduced-motion:reduce){#cover::before,#cover kbd,#cover h2,#cover .glass{animation:none}#cover kbd{display:none}}
+/* cover theme on every screen */
+body.playing{color-scheme:dark;--ink:#fff;--mute:#c3c9ee;--card:#14163ab3;--line:#ffffff40;--ok:#5ee6a8;--bad:#ff8fa3;color:var(--ink);background:linear-gradient(135deg,#1b1147,#0b1d3f 55%,#3a0f38) fixed}
+body.playing::before,body.playing::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body.playing::before{inset:-20%;background:radial-gradient(circle at 25% 25%,#8b5cf699,#0000 28%),radial-gradient(circle at 78% 72%,#22d3ee66,#0000 28%),radial-gradient(circle at 30% 70%,#ff3d7166,#0000 22%);animation:drift 14s ease-in-out infinite alternate}
+body.playing::after{inset:auto -50% 0;height:40%;background:repeating-linear-gradient(90deg,#22d3ee33 0 1px,#0000 1px 60px),repeating-linear-gradient(#22d3ee33 0 1px,#0000 1px 40px);transform:perspective(300px) rotateX(60deg);transform-origin:bottom;animation:grid 2s linear infinite}
+@keyframes drift{to{translate:6% -5%;scale:1.15}}
+body.playing #side,body.playing header{background:#171a42d9!important}
+@media(prefers-reduced-motion:reduce){body.playing::before,body.playing::after{animation:none}}
+/* light version of the theme */
+:root[data-theme=light] body.playing{color-scheme:light;--ink:#17214a;--mute:#4d567d;--card:#ffffffb8;--line:#6d5bd044;--ok:#0f6b47;--bad:#b01f3c;background:linear-gradient(135deg,#e9e4ff,#dff6ff 55%,#ffe3ee) fixed}
+:root[data-theme=light] body.playing #side,:root[data-theme=light] body.playing header{background:#ffffffc7!important}
+:root[data-theme=light] #cover{background:linear-gradient(135deg,#e9e4ff,#dff6ff 55%,#ffe3ee);color:#17214a}
+:root[data-theme=light] #cover .glass{background:#ffffff99;border-color:#fff}
+:root[data-theme=light] #cover li,:root[data-theme=light] #cover kbd{background:#ffffffb3;border-color:#8b7cf666}
+:root[data-theme=light] #cover h2{background-image:linear-gradient(90deg,#4c1d95,#0e7490,#be123c,#b45309,#4c1d95)}
+:root[data-theme=light] #typed::after{color:#b45309}
+.themeBtn{font-size:1.25rem;min-width:44px}
+header .themeBtn{margin-left:auto}
+#cover>.themeBtn{position:fixed;top:14px;right:14px;z-index:1}
+#sound,#keys{font-size:1.25rem;min-width:44px;position:relative}
+#keys.off::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:3px;border-radius:2px;background:#ff3d71;rotate:-35deg}
+#tip{position:fixed;z-index:40;width:max-content;max-width:min(240px,calc(100vw - 16px));padding:8px 12px;border-radius:14px;font-size:.85rem;background:#171a42f2;color:#fff;border:1px solid #fff5;box-shadow:0 8px 24px #0006;pointer-events:none}
+#text,.key,#typed{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+#text{font-weight:500;font-size:1.3rem;line-height:2;letter-spacing:.01em;font-variant-ligatures:none}
+#text .cur{border-radius:4px}
+@media(max-width:520px){#text{font-size:1.1rem}}
 </style>
 <meta name="google-site-verification" content="cGYD7NaeC_w1YXVlUCr4SqcmF0K5LBxsDVSd6h1t6_w" />
 </head>
-<body>
+<body class="playing">
+<div id="cover" role="dialog" aria-label="Welcome">
+<button class="themeBtn"></button>
+<i></i><i></i><i></i>
+<kbd style="left:4%;animation-delay:-1s">T</kbd><kbd style="left:16%;animation-delay:-9s">Y</kbd><kbd style="left:27%;animation-delay:-4s">P</kbd><kbd style="left:38%;animation-delay:-12s">E</kbd><kbd style="left:58%;animation-delay:-6s">F</kbd><kbd style="left:70%;animation-delay:-2s">A</kbd><kbd style="left:82%;animation-delay:-10s">S</kbd><kbd style="left:92%;animation-delay:-7s">T</kbd>
+<div class="glass">
+<h2>Max Typer</h2>
+<p id="typed" aria-label="Learn to type faster, one level at a time."></p>
+<div class="pic"><svg viewBox="0 0 420 180" role="img" aria-label="Three students typing on laptops"><g transform="translate(10)"><path d="M20 150q0-55 45-55t45 55z" fill="#8b5cf6"/><circle cx="65" cy="62" r="30" fill="#c98e62"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#1d1620"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(145)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff3d71"/><circle cx="65" cy="62" r="30" fill="#e8b48a"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#3a2317"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><g transform="translate(280)"><path d="M20 150q0-55 45-55t45 55z" fill="#ff9f1c"/><circle cx="65" cy="62" r="30" fill="#a86f4c"/><path d="M34 62q0-38 33-37 31 2 29 38-12-4-18-20-14 18-44 19z" fill="#111"/><circle cx="55" cy="66" r="3" fill="#222"/><circle cx="76" cy="66" r="3" fill="#222"/><path d="M55 76q10 9 21 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M30 112h70l8 42H22z" fill="#2b2f55"/><circle cx="65" cy="133" r="6" fill="#22d3ee"/></g><rect y="152" width="420" height="12" rx="6" fill="#8b7cf6"/></svg><img src="students.jpg" alt="Students typing" onload="this.previousElementSibling.remove();this.hidden=false" hidden></div>
+<ul><li><b data-n="100">0</b>levels</li><li><b data-n="3">0</b>game modes</li><li><b>🏅</b>certificates</li></ul>
+<button class="primary" id="enter">Start typing</button>
+</div>
+</div>
 <aside id="side" aria-label="Menu">
-<strong>Menu</strong>
+<strong class="brand">⚡ Max Typer</strong>
 <nav>
  <button data-mode="levels">Level game</button>
  <button data-mode="words">Words test</button>
@@ -74,11 +182,12 @@ header{justify-content:flex-start;align-items:center}
  <button id="certsBtn">My certificates</button>
 </nav>
 <strong>Settings</strong>
-<div class="tools"><button id="theme">Theme</button><button id="sound"></button><button id="keys"></button></div>
+<div class="tools"><button id="theme" class="themeBtn"></button><button id="sound"></button><button id="keys"></button></div>
 </aside>
 <div id="shade"></div>
+<div id="tip" role="tooltip" hidden></div>
 <main>
-<header><button id="burger" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button><h1>Max Typer</h1></header>
+<header><button id="burger" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button><h1>Max Typer</h1><button class="themeBtn"></button></header>
 <p id="welcome"></p>
 
 
@@ -103,7 +212,7 @@ header{justify-content:flex-start;align-items:center}
  <div id="race"><div class="lane"><span id="you">🚗</span></div><div class="lane"><span id="pacer">🤖</span></div></div>
  <div class="stats"><span id="clock"></span><span id="wpm"></span><span id="acc"></span></div>
  <div id="bar"><div></div></div>
- <div id="road" hidden><span id="car">🏎️</span><div id="stripes"></div><b id="speed"></b></div>
+ <div id="road" hidden><span id="car"><svg viewBox="0 0 100 40" width="96" height="38"><path d="M2 30V18l14-3 16-12h24l16 13 24 5v9z" fill="#ff3d71"/><path d="M34 6h9v10H22zM47 6h8l11 10H47z" fill="#bff6ff"/><path d="M0 10h14v5H0z" fill="#ffc21a"/><g fill="#111" stroke="#ddd" stroke-width="3"><circle cx="24" cy="31" r="7.5"/><circle cx="76" cy="31" r="7.5"/></g></svg></span><div id="stripes"></div><b id="speed"></b></div>
  <div id="toys" aria-hidden="true" hidden></div>
  <div id="text"></div>
  <input id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here">
@@ -130,7 +239,20 @@ let stars=store.get('mt-stars',{}), mode='levels', level=1, run, timer;
 $('name').value=store.get('mt-name','');
 
 const WORDS='the and you that was for are with his they this have from one had word but not what all were when your can said there use each which she how their will other about out many then them these some her would make like him into time has look two more write see number way could people than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world'.split(' ');
-const SENT=['The quick brown fox jumps over the lazy dog.','Practice a little every day and your speed will grow.','Keep your eyes on the screen, not on the keyboard.','A calm mind makes fewer mistakes than a rushed one.','She packed her bag and caught the early train home.','Good habits are built one small step at a time.','The rain stopped just before the match began.','Can you finish this line without looking down?','Our team shared fresh mango juice after the game.','Reading widely helps you learn new words quickly.'];
+const PARTS=[
+ ['Today','Last night','This morning','After lunch','On Sunday','Before sunset','During the break','Yesterday','Later that day','At noon','Early on Monday','After school','In the evening','Just then','Last week','Soon after'],
+ ['my friend','the young driver','our teacher','a small puppy','the chef','my sister','the old farmer','a clever student','the pilot','our neighbour','the singer','a tall player','my uncle','the doctor','a curious child','the painter','our coach','the baker'],
+ ['packed a red bag','found a silver coin','cooked a tasty meal','read a funny story','fixed the broken chair','planted a mango tree','shared some fresh bread','drew a bright map','washed the blue car','opened a heavy box','wrote a short letter','watched the busy street','built a paper boat','carried two water cans','learned a new song','cleaned the glass window'],
+ ['near the river','beside the school gate','in the quiet garden','at the market','under a big tree','on the roof','inside the library','by the bus stop','behind the house','across the road','in the warm kitchen','at the park','close to the temple','on the sandy beach','outside the shop','in the village']];
+const bags=PARTS.map(()=>[]);
+function pick(i){
+  if(!bags[i].length)bags[i]=[...PARTS[i]].sort(()=>Math.random()-.5);
+  return bags[i].pop();
+}
+function sentence(){
+  const [t,w,d,p]=PARTS.map((_,i)=>pick(i)), W=w[0].toUpperCase()+w.slice(1);
+  return rand([`${t}, ${w} ${d} ${p}.`,`${W} ${d} ${p}.`,`${t}, ${w} ${d}.`]);
+}
 const KEYS=['fj','dk','sl','a;','gh','ru','ei','wo','qp','ty','vm','c,','x.','zn','b'];
 
 const rand=a=>a[Math.random()*a.length|0];
@@ -143,7 +265,7 @@ function levelText(l){
     return many(l%2?15:22,()=>Array.from({length:2+(Math.random()*3|0)},()=>rand(Math.random()<.5?fresh:all)).join(''));
   }
   if(l<=60) return many(20+(l-30>>1),()=>rand(WORDS));
-  if(l<=80) return many(l<71?3:4,()=>rand(SENT));
+  if(l<=80) return many(l<71?3:4,sentence);
   return many(20+(l-80),()=>{
     const w=rand(WORDS), n=Math.random()*1000|0;
     return rand([w,w[0].toUpperCase()+w.slice(1)+'!',String(n),`(${w})`,`#${n}`,`${w}@${rand(WORDS)}.com`,`${n}%`,`"${w}?"`]);
@@ -176,7 +298,7 @@ function drive(){
     r.speed+=(r.hits.length*4-r.speed)*Math.min(1,dt*3);
     road-=r.speed*dt*8;
     $('stripes').style.backgroundPositionX=road+'px';
-    $('car').style.left=3+Math.min(1,r.speed/80)*80+'%';
+    $('car').style.left=`calc((100% - 100px) * ${Math.min(1,r.speed/80)})`;
     $('speed').textContent=now<r.slowUntil?'Mistake! Slowing down':Math.round(r.speed)+' WPM now';
     $('road').classList.toggle('slow',now<r.slowUntil);
     requestAnimationFrame(frame);
@@ -206,10 +328,14 @@ function dash(){
   $('dash').innerHTML=history.length?`<div><b>${best}</b>best WPM</div><div><b>${Object.keys(stars).length}/100</b>levels cleared</div><div><b>${total}★</b>stars</div><div><div id="spark">${history.slice(-12).map(h=>`<i style="height:${Math.max(6,h.wpm/(best||1)*100)}%" title="${h.wpm} WPM"></i>`).join('')}</div>recent speed</div>`:'Finish a round to see your best speed and progress here.';
 }
 
-function labels(){$('sound').textContent=sound?'Sound on':'Sound off';$('keys').textContent=keys?'Hide keys':'Show keys'}
-const theme=t=>{document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Light mode':'Dark mode'};
+function labels(){
+  [['sound',sound?'🔊':'🔇',sound?'Sound on':'Sound off',sound],['keys','⌨️',keys?'Keys on':'Keys off',keys]].forEach(([id,icon,name,on])=>{
+    const b=$(id); b.textContent=icon; b.title=name; b.setAttribute('aria-label',name); b.classList.toggle('off',!on);
+  });
+}
+const theme=t=>{document.documentElement.dataset.theme=t;document.querySelectorAll('.themeBtn').forEach(b=>{b.textContent=t==='dark'?'☀️':'🌙';b.title=t==='dark'?'Light mode':'Dark mode';b.setAttribute('aria-label',b.title)})};
 theme(store.get('mt-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);store.set('mt-theme',t)};
+document.querySelectorAll('.themeBtn').forEach(b=>b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);store.set('mt-theme',t)});
 $('sound').onclick=()=>{sound=!sound;store.set('mt-sound',sound);labels()};
 $('keys').onclick=()=>{keys=!keys;store.set('mt-keys',keys);labels();if(run){guide();if(!run.done)$('typing').focus()}};
 labels();
@@ -279,7 +405,7 @@ function menu(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
   const lv=mode==='levels';
   $('levels').hidden=!lv; $('setup').hidden=lv;
-  $('info').textContent=lv?'Beat the robot with 90% accuracy or better to unlock the next level.':mode==='words'?'Type as many common words as you can before time runs out.':'Type full sentences with correct capitals and punctuation.';
+  $('info').textContent=lv?'Beat the robot with 90% accuracy or better to unlock the next level.':mode==='words'?'Type as many common words as you can before time runs out.':'New sentences every time. Gold: 35 WPM with 92% accuracy.';
   $('levels').innerHTML='';
   for(let l=1;l<=100;l++){
     const b=document.createElement('button');
@@ -293,7 +419,7 @@ function menu(){
 function start(){
   clearInterval(timer);
   const lv=mode==='levels';
-  const text=mode==='drill'?drillText():lv?withPractice(levelText(level),level):mode==='words'?many(500,()=>rand(WORDS)):many(70,()=>rand(SENT));
+  const text=mode==='drill'?drillText():lv?withPractice(levelText(level),level):mode==='words'?many(500,()=>rand(WORDS)):many(70,sentence);
   run={text,typed:'',keys:0,errors:0,began:0,secs:lv||mode==='drill'?0:+$('time').value,miss:{},bad:new Set(),done:false};
   show('play');
   $('race').hidden=!lv;
@@ -303,8 +429,9 @@ function start(){
   $('text').scrollTop=0;
   $('typing').value='';
   paint(0); update();
-  $('road').hidden=mode!=='sentences';
-  if(mode==='sentences')drive();
+  const racing=mode==='sentences'||mode==='words';
+  $('road').hidden=!racing;
+  if(racing)drive();
   $('typing').focus();
 }
 
@@ -365,7 +492,9 @@ function finish(){
   if(hardest().length)$('weak').textContent+=` Your next level will practise: ${hardest().join(', ')}`;
   $('drill').hidden=!weak.length;
   learn();
-  const grade=m.acc>=95&&m.wpm>=50?'Gold':m.acc>=92&&m.wpm>=35?'Silver':m.acc>=88&&m.wpm>=20?'Bronze':'Participation';
+  const goals=mode==='sentences'?[[92,35],[88,25],[80,15]]:[[95,50],[92,35],[88,20]];
+  const at=goals.findIndex(([a,w])=>m.acc>=a&&m.wpm>=w);
+  const grade=['Gold','Silver','Bronze'][at]||'Participation';
   run.result={...m,grade,passed,date:new Date().toLocaleDateString(),
     test:lv?`Level ${level}${passed?' (passed)':' (not yet passed)'}`:mode==='drill'?'a weak key drill':mode==='words'?`Words test, ${run.secs}s`:`Sentence test, ${run.secs}s`};
   show('result');
@@ -380,67 +509,50 @@ function finish(){
 }
 
 function certificate(r=run.result,canvas=$('cert'),name=$('name').value){
-  const c=canvas.getContext('2d');
-  const navy='#17214a', hues=['#ff5d73','#ff9f1c','#ffc21a','#2ec4b6','#3a86ff','#8b5cf6'];
-  const medal={Gold:['#ffd447','#b8860b'],Silver:['#dfe4ee','#76819a'],Bronze:['#e9a66a','#8a4b1f'],Participation:['#7fd8ce','#14796f']}[r.grade];
-  const text=(t,x,y,size,col=navy,font="'Atkinson Hyperlegible', sans-serif",weight='',max=1000)=>{c.fillStyle=col;c.font=`${weight} ${size}px ${font}`;c.fillText(t,x,y,max)};
-  const box=(x,y,w,h,rad,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,rad);c.fill()};
+  const c=canvas.getContext('2d'), navy='#ffffff', gold='#22d3ee', grey='#c3c9ee', dark='#17214a';
+  const serif="Orbitron, system-ui, sans-serif";
+  const medal={Gold:['#f1d37a','#a8842c'],Silver:['#e3e7ee','#7d8799'],Bronze:['#dfa878','#8c5429'],Participation:['#a9c4e6','#3c5f8f']}[r.grade];
+  const text=(t,x,y,size,col=navy,style='',max=1000)=>{c.fillStyle=col;c.font=`${style} ${size}px ${serif}`;c.fillText(t,x,y,max)};
+  const line=(x,y,w,col=gold,h=1.5)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  const frame=(m,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.strokeRect(m,m,1200-m*2,850-m*2)};
   const circle=(x,y,rad,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,rad,0,7);c.fill()};
-  const serif='Georgia, serif', mono="'Courier Prime', monospace";
   c.textAlign='center';
-
-  // Rainbow frame and paper
-  const g=c.createLinearGradient(0,0,1200,850);
-  hues.forEach((h,i)=>g.addColorStop(i/(hues.length-1),h));
-  c.fillStyle=g;c.fillRect(0,0,1200,850);
-  box(28,28,1144,794,26,'#fffdf8');
-  c.strokeStyle=navy;c.lineWidth=2;c.strokeRect(46,46,1108,758);
-  [[90,90],[1110,90],[90,760],[1110,760]].forEach(([x,y],i)=>{circle(x,y,24,hues[i]);circle(x,y,9,'#fffdf8')});
-  for(let i=0;i<36;i++){const x=i%2?90+(i*37)%120:990+(i*53)%120,y=140+(i*89)%250;box(x,y,9,9,i%3?2:5,hues[i%6])}
-
-  // Title on keycaps
-  [...'MAX TYPER'].forEach((k,i)=>{
-    if(k===' ')return;
-    const x=276+i*72;
-    box(x,76,64,68,12,navy);box(x,70,64,66,12,hues[i%6]);
-    text(k,x+32,116,40,navy,mono,'bold');
+  const paint=(fill,x=0,y=0,w=1200,h=850)=>{c.fillStyle=fill;c.fillRect(x,y,w,h)};
+  const grad=(...cols)=>{const g=c.createLinearGradient(0,0,1200,850);cols.forEach((h,i)=>g.addColorStop(i/(cols.length-1),h));return g};
+  paint(grad('#1b1147','#0b1d3f','#3a0f38'));
+  [[90,70,430,'#8b5cf6'],[1140,790,470,'#22d3ee'],[110,740,330,'#ff3d71']].forEach(([x,y,rad,col])=>{
+    const g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col+'cc');g.addColorStop(1,col+'00');paint(g);
   });
-  text('Certificate of Performance',600,212,54,navy,serif,'bold');
-  text('proudly presented to',600,256,26,'#66708f',serif,'italic');
-  text(name.trim()||'Typing Learner',600,338,72,navy,serif,'italic bold',800);
-  box(300,360,600,6,3,g);
-  text('for completing '+r.test,600,410,30,navy,undefined,'',760);
-
-  // Speed and accuracy dials
-  const dial=(x,value,part,label,col)=>{
-    c.lineWidth=20;c.lineCap='round';
-    [['#e4e8f4',1],[col,Math.max(.01,Math.min(1,part))]].forEach(([colour,n])=>{
-      c.strokeStyle=colour;c.beginPath();c.arc(x,560,100,Math.PI*.75,Math.PI*(.75+1.5*n));c.stroke();
-    });
-    text(value,x,575,58,navy,mono,'bold',150);
-    text(label,x,665,24,'#66708f');
-  };
-  dial(260,r.wpm,r.wpm/80,'words per minute','#3a86ff');
-  dial(940,r.acc+'%',r.acc/100,'accuracy','#2ec4b6');
-
-  // Award medal with ribbons
-  [[-1,'#ff5d73'],[1,'#3a86ff']].forEach(([d,col])=>{
-    c.fillStyle=col;c.beginPath();
-    [[d*10,590],[d*70,570],[d*120,720],[d*85,705],[d*62,740]].forEach(([x,y])=>c.lineTo(600+x,y));
-    c.fill();
+  c.strokeStyle='#22d3ee40';c.lineWidth=1;c.beginPath();
+  for(let x=-600;x<=1800;x+=100){c.moveTo(600+(x-600)*.35,640);c.lineTo(x,850)}
+  for(let y=640,d=10;y<850;y+=d,d*=1.35){c.moveTo(0,y);c.lineTo(1200,y)}
+  c.stroke();
+  c.beginPath();c.roundRect(45,45,1110,760,40);c.fillStyle='#ffffff17';c.fill();
+  c.strokeStyle=grad('#ffffffcc','#ffffff33','#ffffff99');c.lineWidth=2.5;c.stroke();
+  text('M A X   T Y P E R',600,118,24,gold,'bold');
+  text('CERTIFICATE',600,194,62,grad('#22d3ee','#22d3ee','#ffffff','#ff7da0','#ffc21a'),'900');
+  text('O F   T Y P I N G   P E R F O R M A N C E',600,232,20,grey);
+  line(470,256,260);
+  text('This certificate is proudly presented to',600,305,24,grey,'italic');
+  text(name.trim()||'Typing Learner',600,380,62,navy,'italic bold',820);
+  line(280,402,640);
+  text('for completing '+r.test,600,445,26,grey,'',850);
+  [[360,r.wpm,'WORDS PER MINUTE'],[600,r.acc+'%','ACCURACY'],[840,r.grade,'AWARD LEVEL']].forEach(([x,v,label])=>{
+    text(v,x,525,42,navy,'bold',210);
+    text(label,x,557,14,grey);
   });
-  for(let i=0;i<20;i++)circle(600+Math.cos(i*Math.PI/10)*100,545+Math.sin(i*Math.PI/10)*100,19,medal[1]);
-  circle(600,545,102,medal[1]);circle(600,545,86,medal[0]);
-  text('★',600,520,44,navy);
-  text(r.grade,600,568,32,navy,serif,'bold',145);
-  text('award',600,600,22,navy,serif);
-
-  text(r.date,240,752,26);text('Date',240,784,18,'#66708f');
-  text('KNK',960,752,32,navy,serif,'italic bold');text('Max Typer team',960,784,18,'#66708f');
-  c.fillStyle=navy;c.fillRect(150,762,180,2);c.fillRect(870,762,180,2);
+  line(480,490,1,gold,75);line(720,490,1,gold,75);
+  // Seal with ribbons
+  c.fillStyle='#ff3d71';
+  [-1,1].forEach(d=>{c.beginPath();[[d*8,680],[d*52,670],[d*78,772],[d*52,757],[d*34,782]].forEach(([x,y])=>c.lineTo(600+x,y));c.fill()});
+  for(let i=0;i<32;i++)circle(600+Math.cos(i*Math.PI/16)*66,667+Math.sin(i*Math.PI/16)*66,9,medal[1]);
+  circle(600,667,68,medal[1]);circle(600,667,56,medal[0]);circle(600,667,49,medal[1]);circle(600,667,47,medal[0]);
+  text('★',600,660,30,dark);text(r.grade.toUpperCase(),600,690,13,dark,'bold',86);
+  text(r.date,270,716,24);line(160,730,220,navy);text('Date of issue',270,756,16,grey);
+  text('KNK',930,716,30,navy,'italic bold');line(820,730,220,navy);text('Max Typer Team',930,756,16,grey);
 }
 
-document.fonts?.ready.then(()=>{if(run?.result)certificate()});
+Promise.all(['400','700','900'].map(w=>document.fonts.load(w+' 20px Orbitron'))).finally(()=>{if(run?.result)certificate();else if(!$('certs').hidden)showCerts()});
 $('name').oninput=()=>{store.set('mt-name',$('name').value);certificate();
   const saved=certs.find(x=>x.id===run?.certId);
   if(saved){saved.name=$('name').value;store.set('mt-certs',certs)}};
@@ -462,7 +574,50 @@ addEventListener('keydown',e=>{
   if(e.key==='Escape')menu();
   if(e.key==='Tab'&&!e.shiftKey&&e.target===$('typing')){e.preventDefault();start()}
 });
+document.querySelectorAll('#side,header').forEach(n=>n.addEventListener('pointermove',e=>{const b=n.getBoundingClientRect();n.style.setProperty('--mx',e.clientX-b.left+'px');n.style.setProperty('--my',e.clientY-b.top+'px')}));
 menu();
+const INFO={
+  levels:()=>'Level game: 100 levels. Beat the robot with 90% accuracy to unlock the next one.',
+  words:()=>'Words test: type common words for 30 seconds, 1 minute or 2 minutes while your car races.',
+  sentences:()=>'Sentence test: fresh sentences every time. Gold needs 35 WPM and 92% accuracy.',
+  certsBtn:()=>'My certificates: view, download or delete your latest 50 certificates.',
+  theme:()=>'Theme: switch between light and dark mode.',
+  sound:()=>`Typing sound is ${sound?'on':'off'}. Click to turn it ${sound?'off':'on'}.`,
+  keys:()=>`Key guide is ${keys?'on':'off'}. It shows which key and finger to use.`
+};
+document.querySelectorAll('#side button').forEach(b=>{
+  const info=INFO[b.dataset.mode||b.id];
+  const open=()=>{
+    const tip=$('tip'); b.removeAttribute('title'); b.setAttribute('aria-describedby','tip');
+    tip.textContent=info(); tip.hidden=false;
+    const r=b.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px';
+    tip.style.top=(r.bottom+tip.offsetHeight+10<innerHeight?r.bottom+10:r.top-tip.offsetHeight-10)+'px';
+  };
+  const close=()=>$('tip').hidden=true;
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});
+  b.addEventListener('pointerleave',close);
+  b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))open()});
+  b.addEventListener('blur',close);
+  b.addEventListener('click',()=>{if(!$('tip').hidden)open()});
+});
+$('enter').onclick=()=>$('cover').classList.add('gone');
+$('enter').focus();
+const LINES=['Learn to type faster, one level at a time.','Race your car with every correct key.','Win your Gold certificate.'];
+let line=0,pos=0,dir=1;
+(function type(){
+  if($('cover').classList.contains('gone'))return;
+  pos+=dir; $('typed').textContent=LINES[line].slice(0,pos);
+  let wait=dir>0?55:25;
+  if(pos===LINES[line].length){dir=-1;wait=1600}else if(!pos){dir=1;line=(line+1)%LINES.length}
+  setTimeout(type,wait);
+})();
+document.querySelectorAll('#cover b[data-n]').forEach(b=>{let n=0;const end=+b.dataset.n,t=setInterval(()=>{n=Math.min(end,n+Math.ceil(end/30));b.textContent=n;if(n===end)clearInterval(t)},40)});
+const card=document.querySelector('#cover .glass');
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)$('cover').onpointermove=e=>{
+  card.style.setProperty('--ry',(e.clientX/innerWidth-.5)*12+'deg');
+  card.style.setProperty('--rx',(.5-e.clientY/innerHeight)*10+'deg');
+};
 </script>
 </body>
 </html>
