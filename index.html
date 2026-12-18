@@ -180,10 +180,12 @@ header .themeBtn{margin-left:auto}
 #prog progress{width:100%;height:16px;accent-color:#ffc21a}
 header{flex-wrap:nowrap}header h1{font-size:1.5rem;white-space:nowrap}#homeTop{min-width:44px;flex:none}header #burger,header .themeBtn{flex:none}
 body.playing::after{animation:none!important}
-#sky{position:relative;height:250px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(#6ec3ff,#d8f1ff);margin-bottom:10px}
+#sky{position:relative;height:120px;transition:height .3s;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(#6ec3ff,#d8f1ff);margin-bottom:10px}
 #flyer{position:absolute;text-align:center;min-width:110px}
 #bWord{background:#fff;color:#17214a;border:2px solid #17214a;border-radius:10px;padding:4px 12px;font:700 1.25rem 'JetBrains Mono',monospace}
 #bWord .r{color:#147a52}#bWord .w{color:#fff;background:#d92d4f}
+#sky.live{height:250px}
+#bWord{font-size:1.7rem;padding:2px 18px;letter-spacing:.1em;text-transform:uppercase}
 #bMsg{position:absolute;inset:auto 0 20px;text-align:center;color:#17214a;font-weight:700;padding:0 12px}
 #bInput{width:100%;font-size:1.2rem}
 .wing{transform-origin:46px 30px;animation:flap .35s ease-in-out infinite alternate}
@@ -198,9 +200,14 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 main{flex:1 0 auto;width:100%;margin:0 auto;display:flex;flex-direction:column}
 main>*{flex-shrink:0}main>footer{margin-top:auto}
 @media(min-width:900px){#side{width:calc(100% - 20px)}}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px;text-align:left}
+.about article{padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.about h3{margin:0 0 6px}.about p{margin:0}.about ul{margin:0;padding-left:20px}
+#flyIn.up #bWord{background:#26d07c;color:#fff}
+#flyIn.down #bWord{background:#d92d4f;color:#fff}
+@media(min-width:900px){#side button{padding:6px 8px;font-size:.84rem}#side nav,#side .tools{gap:4px}#side{gap:8px;padding:10px 14px}}
 </style>
 <meta name="google-site-verification" content="cGYD7NaeC_w1YXVlUCr4SqcmF0K5LBxsDVSd6h1t6_w" />
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
 <body class="playing">
 <div id="cover" role="dialog" aria-label="Welcome">
@@ -219,12 +226,12 @@ main>*{flex-shrink:0}main>footer{margin-top:auto}
 <strong class="brand">⚡ Max Typer</strong>
 <nav>
  <button data-mode="home">🏠 Home</button>
- <button data-mode="levels">Level game</button>
+ <button data-mode="levels">Level Rush</button>
  <button data-mode="words">Words test</button>
- <button data-mode="sentences">Sentence test</button>
- <button id="birdBtn">🐦 Bird game</button>
- <button id="progressBtn">📈 Progress</button>
- <button id="certsBtn">My certificates</button>
+ <button data-mode="sentences">Legends Lane</button>
+ <button id="birdBtn">🐦 Sky Snap</button>
+ <button id="progressBtn">📈 Speed Market</button>
+ <button id="certsBtn">Hall of Fame</button>
 </nav>
 <strong>Settings</strong>
 <div class="tools"><button id="theme" class="themeBtn"></button><button id="sound"></button><button id="keys"></button></div>
@@ -241,10 +248,18 @@ main>*{flex-shrink:0}main>footer{margin-top:auto}
   <h2>Max Typer</h2>
   <p>Choose how you want to practise.</p>
   <div class="modes">
-   <button data-go="levels"><b>🎮</b>Level game<small>100 levels against a robot</small></button>
-   <button data-go="words"><b>🏎️</b>Words test<small>Learn about AI tools as you race</small></button>
-   <button data-go="sentences"><b>📝</b>Sentence test<small>Facts about famous Indians</small></button>
-   <button id="homeBird"><b>🐦</b>Bird game<small>Catch the words before they fly away</small></button>
+   <button data-go="levels"><b>🎮</b>Level Rush<small>100 levels against a robot</small></button>
+   <button data-go="words"><b>🏎️</b>Words test<small>Race your car as you type</small></button>
+   <button data-go="sentences"><b>📝</b>Legends Lane<small>Facts about famous Indians</small></button>
+   <button id="homeBird"><b>🐦</b>Sky Snap<small>Catch 15 three-letter words to win</small></button>
+  </div>
+  <div class="about">
+   <article><h3>🎯 About Max Typer</h3><p>Max Typer is a free typing practice game. Build speed and accuracy with levels, timed tests and a bird game, and earn certificates along the way.</p></article>
+   <article><h3>🎮 Four ways to play</h3><ul><li><b>Level Rush:</b> 100 levels from home-row keys to symbols.</li><li><b>Words test:</b> facts about AI tools.</li><li><b>Legends Lane:</b> facts about famous Indians.</li><li><b>Sky Snap:</b> type the 3-letter word the bird carries.</li></ul></article>
+   <article><h3>🏅 Scores and medals</h3><ul><li>Pass a level with 90% accuracy and the target speed.</li><li>Earn up to 3 stars per level.</li><li>Gold needs 35 WPM and 92% accuracy in Legends Lane, and 50 WPM and 95% in other tests.</li></ul></article>
+   <article><h3>📈 Track your progress</h3><p>The Speed Market page shows your best speed, accuracy and levels, with a stock-style chart of every round. Your most missed keys become practice drills.</p></article>
+   <article><h3>💡 Typing tips</h3><ul><li>Keep your eyes on the screen, not the keys.</li><li>Accuracy first, then speed.</li><li>Use all ten fingers and keep your wrists relaxed.</li><li>Practise a little every day.</li></ul></article>
+   <article><h3>🔒 Your data</h3><p>Your progress and certificates are saved only in your own browser. Nothing is sent to a server.</p></article>
   </div>
  </div>
  <div id="dash"></div>
@@ -254,23 +269,30 @@ main>*{flex-shrink:0}main>footer{margin-top:auto}
   <label>Time <select id="time"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></label>
   <button class="primary" id="start">Start test</button>
  </div>
+ <div id="testInfo" class="about" hidden></div>
 </section>
 
 <section id="bird" hidden>
- <h2>Bird game</h2>
+ <h2>Sky Snap</h2>
  <div class="stats"><span id="bScore"></span><span id="bLives"></span><span id="bBest"></span></div>
- <div id="sky"><div id="flyer" hidden><svg viewBox="0 0 90 60" width="90" height="60"><path d="M4 22l20 8-20 10z" fill="#1d6fd8"/><ellipse cx="42" cy="34" rx="27" ry="18" fill="#2f9bff"/><ellipse cx="44" cy="41" rx="17" ry="9" fill="#cfeaff"/><circle cx="66" cy="23" r="14" fill="#2f9bff"/><circle cx="70" cy="20" r="4" fill="#fff"/><circle cx="71" cy="20" r="2" fill="#111"/><path d="M78 23l12 4-12 5z" fill="#ffb01f"/><path class="wing" d="M46 30Q28-6 22 8q2 20 24 22z" fill="#1d6fd8"/></svg><div id="bWord"></div></div><p id="bMsg" role="status"></p></div>
+ <div id="sky"><div id="flyer" hidden><div id="flyIn"><svg viewBox="0 0 90 60" width="90" height="60"><path d="M4 22l20 8-20 10z" fill="#1d6fd8"/><ellipse cx="42" cy="34" rx="27" ry="18" fill="#2f9bff"/><ellipse cx="44" cy="41" rx="17" ry="9" fill="#cfeaff"/><circle cx="66" cy="23" r="14" fill="#2f9bff"/><circle cx="70" cy="20" r="4" fill="#fff"/><circle cx="71" cy="20" r="2" fill="#111"/><path d="M78 23l12 4-12 5z" fill="#ffb01f"/><path class="wing" d="M46 30Q28-6 22 8q2 20 24 22z" fill="#1d6fd8"/></svg><div id="bWord"></div></div></div><p id="bMsg" role="status"></p></div>
  <input id="bInput" placeholder="Type the word here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word">
  <p><button class="primary" id="bStart">Start</button> <button class="back">Back</button></p>
+ <div id="bInfo" class="about">
+  <article><h3>🎯 About Sky Snap</h3><p>A bird flies across the sky carrying a three-letter word. Type the word before the bird reaches the other side.</p></article>
+  <article><h3>🕹️ How to play</h3><ul><li>Press <b>Start</b> and read the word on the bird.</li><li>Type it in the box. Letters turn green when correct and red when wrong.</li><li>A wrong word clears your typing so you can try again.</li></ul></article>
+  <article><h3>🏁 Win or lose</h3><ul><li>Catch 15 words to win.</li><li>You have 3 lives. If the bird gets across, you lose one.</li><li>The bird flies faster as your score grows.</li></ul></article>
+  <article><h3>💡 Tips</h3><ul><li>Keep your fingers on the home row.</li><li>Type the whole word, then check the colour.</li><li>Your best score is saved in this browser.</li></ul></article>
+ </div>
 </section>
 
 <section id="progress" hidden>
- <h2>My progress</h2>
+ <h2>Speed Market</h2>
  <div id="prog"></div>
 </section>
 
 <section id="certs" hidden>
- <h2>My certificates</h2>
+ <h2>Hall of Fame</h2>
  <p id="certsInfo"></p>
  <div id="certList"></div>
 </section>
@@ -362,7 +384,7 @@ const AI_FACTS=[
 "Speech to text tools turn spoken words into written notes.",
 "AI tools can make mistakes, so always check important facts.",
 "Never share passwords or private details with an AI tool."];
-const aiText=()=>[1,2,3,4,5].flatMap(()=>[...AI_FACTS].sort(()=>Math.random()-.5)).join(' ');
+const aiText=()=>[1,2,3,4,5].flatMap(()=>[...AI_FACTS].sort(()=>Math.random()-.5)).join(' ').toLowerCase().replace(/[.,]/g,'');
 const KEYS=['fj','dk','sl','a;','gh','ru','ei','wo','qp','ty','vm','c,','x.','zn','b'];
 
 const rand=a=>a[Math.random()*a.length|0];
@@ -535,43 +557,51 @@ function showProgress(){
 $('progressBtn').onclick=showProgress;
 
 let bird=null, birdBag=[];
-const BIRD_WORDS=['Ferrari','Lamborghini','Bugatti','McLaren','Porsche','Koenigsegg','Pagani','Maserati','Lotus','Aventador','Huracan','Chiron','Veyron','Revuelto',
-'Thor','Hulk','Hawkeye','Wasp','Vision','Falcon','Loki','Thanos','Rocket','Groot','Nebula','Wong','Shuri','Gamora'];
+const GOAL=15;
+const BIRD_WORDS='cat dog sun map pen cup bag hat car bus red sky fly run sit top box key net pot day way sea ice egg fan fox gym hen ink jam kid leg mud nut owl pig rug toy van web zoo ant bed cow dad eye fun joy lip mix oil pan rat sad tin yes'.split(' ');
 function birdWord(){
   if(!birdBag.length)birdBag=[...BIRD_WORDS].sort(()=>Math.random()-.5);
   return birdBag.pop();
 }
 function birdStats(){
-  $('bScore').textContent=`Score: ${bird?bird.score:0}`;
+  $('bScore').textContent=`Caught: ${bird?bird.score:0}/${GOAL}`;
   $('bLives').textContent='❤️'.repeat(bird?bird.lives:3)||'No lives left';
   $('bBest').textContent=`Best: ${store.get('mt-bird',0)}`;
 }
 function openBird(){
   clearInterval(timer); run=null; bird=null; show('bird');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='birdBtn'));
-  $('flyer').hidden=true; $('bInput').value=''; $('bStart').textContent='Start';
-  $('bMsg').textContent='Type each word before the bird reaches the other side.';
+  $('bInfo').hidden=false; $('sky').classList.remove('live'); $('flyer').hidden=true; $('bInput').value=''; $('bInput').hidden=true; $('bStart').textContent='Start';
+  $('bMsg').textContent=`Type the word the bird carries. Catch ${GOAL} words to win. You have 3 lives.`;
   birdStats();
 }
-function nextWord(){
-  bird.word=birdWord(); bird.x=0; bird.y=8+Math.random()*30; $('bInput').value=''; paintWord();
-}
 function paintWord(){
-  const v=$('bInput').value;
-  $('bWord').innerHTML=[...bird.word].map((c,i)=>`<span class="${i<v.length?(v[i].toLowerCase()===c.toLowerCase()?'r':'w'):''}">${c}</span>`).join('');
+  const v=$('bInput').value.toLowerCase();
+  $('bWord').innerHTML=[...bird.word].map((c,i)=>`<span class="${i<v.length?(v[i]===c?'r':'w'):''}">${c}</span>`).join('');
+}
+function nextWord(){
+  bird.word=birdWord(); bird.x=0; bird.y=8+Math.random()*30; bird.hold=0; $('bInput').value=''; paintWord();
+}
+function hop(cls){
+  const f=$('flyIn'); f.className=cls; clearTimeout(hop.t); hop.t=setTimeout(()=>f.className='',cls==='up'?450:350);
+}
+function endBird(win){
+  $('bInfo').hidden=false; $('flyer').hidden=true; $('bInput').hidden=true;
+  $('bMsg').textContent=win?`You win! You caught all ${GOAL} words.`:`Game over! You caught ${bird.score} of ${GOAL} words.`;
 }
 function startBird(){
-  const g=bird={score:0,lives:3};
+  const g=bird={score:0,lives:3,hold:0};
   nextWord(); birdStats();
-  $('bMsg').textContent=''; $('flyer').hidden=false; $('bStart').textContent='Restart'; $('bInput').focus();
+  $('bMsg').textContent=''; $('bInfo').hidden=true; $('sky').classList.add('live'); $('flyer').hidden=false; $('flyIn').className='';
+  $('bStart').textContent='Restart'; $('bInput').hidden=false; $('bInput').focus();
   let last=performance.now();
   const fly=now=>{
-    if(bird!==g||$('bird').hidden||!g.lives)return;
+    if(bird!==g||$('bird').hidden||g.over)return;
     const dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now;
-    g.x+=dt/(Math.max(3.5,9-g.score*.2)+g.word.length*.25);
+    if(!g.hold)g.x+=dt/Math.max(4,7-g.score*.2);
     if(g.x>=1){
-      g.lives--; beep(false); birdStats();
-      if(!g.lives){$('flyer').hidden=true;$('bMsg').textContent=`Game over! You caught ${g.score} word(s).`;return}
+      g.lives--; beep(false); birdStats(); hop('down');
+      if(!g.lives){g.over=true;endBird(false);return}
       nextWord();
     }
     const f=$('flyer');
@@ -582,13 +612,21 @@ function startBird(){
   requestAnimationFrame(fly);
 }
 $('bInput').addEventListener('input',()=>{
-  if(!bird||!bird.lives)return;
-  const v=$('bInput').value.trim().toLowerCase();
-  if(v===bird.word.toLowerCase()){
-    bird.score++; beep(true);
-    if(bird.score>store.get('mt-bird',0))store.set('mt-bird',bird.score);
-    birdStats(); nextWord();
-  }else paintWord();
+  if(!bird||bird.over||bird.hold)return;
+  const input=$('bInput'), v=input.value.toLowerCase().slice(0,3);
+  input.value=v; paintWord();
+  if(v.length<3)return;
+  if(v===bird.word){
+    const g=bird; g.score++; g.hold=1; beep(true); hop('up');
+    if(g.score>store.get('mt-bird',0))store.set('mt-bird',g.score);
+    birdStats();
+    setTimeout(()=>{
+      if(bird!==g)return;
+      if(g.score>=GOAL){g.over=true;endBird(true)}else nextWord();
+    },450);
+  }else{
+    beep(false); hop('down'); input.value=''; setTimeout(()=>{if(bird&&!bird.over)paintWord()},350);
+  }
 });
 $('bInput').addEventListener('paste',e=>e.preventDefault());
 $('bStart').onclick=startBird;
@@ -609,6 +647,20 @@ function menu(){
   $('home').hidden=!home; $('dash').hidden=home; $('info').hidden=home;
   $('levels').hidden=!lv; $('setup').hidden=lv||home;
   $('info').textContent=lv?'Beat the robot with 90% accuracy or better to unlock the next level.':mode==='words'?'Type information about AI tools and race your car before time runs out.':'Type facts about Indian cricketers, business leaders and doctors. Gold: 35 WPM with 92% accuracy.';
+  const TI={
+   words:[['🎯 About this test','Type short facts about AI tools such as ChatGPT, Claude, Gemini and Copilot. The text is all lowercase with no full stops, so you can focus on the letters. You learn something new while your typing improves.'],
+    ['🏎️ Race your car','Your car speeds up with every correct key and slows down when you make a mistake. Keep a steady rhythm to stay ahead.'],
+    ['🏅 Medals',['Gold: 50 WPM and 95% accuracy','Silver: 35 WPM and 92% accuracy','Bronze: 20 WPM and 88% accuracy']],
+    ['💡 Tips',['Choose 30 seconds for a quick warm-up, or 2 minutes to build stamina.','Aim for accuracy first. Speed follows.','Look at the screen, not your hands.']],
+    ['📋 After the test','You get a certificate and a performance report with your speed, accuracy, consistency and most missed keys.']],
+   sentences:[['🎯 About this test','Type facts about famous Indian cricketers, business leaders and doctors, written as full sentences with capitals and punctuation.'],
+    ['🏎️ Race your car','Your car follows your speed. Correct keys make it faster, and mistakes slow it down.'],
+    ['🏅 Medals',['Gold: 35 WPM and 92% accuracy','Silver: 25 WPM and 88% accuracy','Bronze: 15 WPM and 80% accuracy']],
+    ['💡 Tips',['Use Shift for capital letters and keep going through full stops.','Do not rush. A wrong key costs more time than a slow one.','Try 1 minute first, then 2 minutes.']],
+    ['📋 After the test','You get a certificate and a performance report with your speed, accuracy, consistency and most missed keys.']]
+  }[mode];
+  $('testInfo').hidden=!TI;
+  if(TI)$('testInfo').innerHTML=TI.map(([h,b])=>`<article><h3>${h}</h3>${Array.isArray(b)?'<ul>'+b.map(x=>`<li>${x}</li>`).join('')+'</ul>':`<p>${b}</p>`}</article>`).join('');
   $('levels').innerHTML='';
   for(let l=1;l<=100;l++){
     const b=document.createElement('button');
@@ -626,7 +678,7 @@ function start(){
   run={text,typed:'',keys:0,errors:0,began:0,secs:lv||mode==='drill'?0:+$('time').value,miss:{},log:[],bad:new Set(),done:false};
   show('play');
   $('race').hidden=!lv;
-  $('title').textContent=lv?`Level ${level} – beat ${target(level)} WPM`:mode==='drill'?'Weak key drill':mode==='words'?'Words test':'Sentence test';
+  $('title').textContent=lv?`Level ${level} – beat ${target(level)} WPM`:mode==='drill'?'Weak key drill':mode==='words'?'Words test':'Legends Lane';
   $('text').innerHTML='';
   for(const c of text){const s=document.createElement('span');s.textContent=c;$('text').append(s)}
   $('text').scrollTop=0;
@@ -726,7 +778,7 @@ function finish(){
   const at=goals.findIndex(([a,w])=>m.acc>=a&&m.wpm>=w);
   const grade=['Gold','Silver','Bronze'][at]||'Participation';
   run.result={...m,grade,passed,date:new Date().toLocaleDateString(),
-    test:lv?`Level ${level}${passed?' (passed)':' (not yet passed)'}`:mode==='drill'?'a weak key drill':mode==='words'?`Words test, ${run.secs}s`:`Sentence test, ${run.secs}s`};
+    test:lv?`Level ${level}${passed?' (passed)':' (not yet passed)'}`:mode==='drill'?'a weak key drill':mode==='words'?`Words test, ${run.secs}s`:`Legends Lane, ${run.secs}s`};
   show('result');
   $('verdict').textContent=!lv?`${grade} performance`:passed?'You beat the robot!':`Not yet. You need ${target(level)} WPM and 90% accuracy.`;
   $('next').hidden=!passed||level===100;
@@ -810,13 +862,13 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{mode=b.dataset.
 document.querySelectorAll('.brand,header h1').forEach(n=>{n.style.cursor='pointer';n.title='Home';n.onclick=()=>{mode='home';menu();drawer(false)}});
 $('homeTop').onclick=()=>{mode='home';menu();scrollTo(0,0)};
 const INFO={
-  birdBtn:()=>'Bird game: type the word the bird carries before it flies away.',
-  progressBtn:()=>'Progress: your speed, accuracy, levels and words to practise.',
+  birdBtn:()=>'Sky Snap: type the 3-letter word the bird carries. Catch 15 words to win.',
+  progressBtn:()=>'Speed Market: your speed, accuracy, levels and words to practise.',
   home:()=>'Home: go back to the Max Typer home screen.',
-  levels:()=>'Level game: 100 levels. Beat the robot with 90% accuracy to unlock the next one.',
+  levels:()=>'Level Rush: 100 levels. Beat the robot with 90% accuracy to unlock the next one.',
   words:()=>'Words test: type facts about AI tools for 30 seconds, 1 minute or 2 minutes while your car races.',
-  sentences:()=>'Sentence test: facts about famous Indians. Gold needs 35 WPM and 92% accuracy.',
-  certsBtn:()=>'My certificates: view, download or delete your latest 50 certificates.',
+  sentences:()=>'Legends Lane: facts about famous Indians. Gold needs 35 WPM and 92% accuracy.',
+  certsBtn:()=>'Hall of Fame: view, download or delete your latest 50 certificates.',
   theme:()=>'Theme: switch between light and dark mode.',
   sound:()=>`Typing sound is ${sound?'on':'off'}. Click to turn it ${sound?'off':'on'}.`,
   keys:()=>`Key guide is ${keys?'on':'off'}. It shows which key and finger to use.`
