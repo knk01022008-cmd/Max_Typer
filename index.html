@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-version="27.0.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2209,6 +2209,274 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MACOS-STYLE SOFTWARE UPDATE (MAX TYPER 27.0.1)
+   ========================================================================== */
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.version-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.version-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.version-pill.has-update .version-dot {
+  background: #F45B74;
+}
+.icon-btn.has-badge {
+  position: relative;
+}
+.icon-btn.has-badge::after {
+  content: "";
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #E5484D;
+  border: 2px solid var(--bg);
+}
+
+.update-modal {
+  width: min(100%, 568px);
+  padding: 26px 26px 22px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.update-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.update-squircle {
+  position: relative;
+  width: 66px; height: 66px;
+  flex: none;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #252930 0%, #111317 100%);
+  border: 1px solid rgba(245, 184, 46, 0.42);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+}
+.update-squircle b {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #F5B82E;
+  line-height: 1;
+}
+.update-squircle small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: rgba(242, 243, 245, 0.72);
+  margin-top: 3px;
+}
+.update-heading { min-width: 0; flex: 1; }
+.update-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.update-kicker.done { color: var(--ok); }
+.update-heading h2 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.update-meta {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 3px;
+}
+
+.update-preserve {
+  margin: 14px 0 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.update-notes {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.update-notes-title {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+.update-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.update-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.update-ico {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.update-list b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.update-list span {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--ink-2);
+  line-height: 1.42;
+  margin-top: 1px;
+}
+
+.update-progress-wrap {
+  padding: 20px 4px 10px;
+  text-align: center;
+}
+.update-track {
+  position: relative;
+  height: 7px;
+  width: 100%;
+  background: var(--bg-inset);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 12px 0 10px;
+}
+.update-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.update-step-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--mute);
+}
+
+.update-done-panel {
+  text-align: center;
+  padding: 18px 8px 6px;
+}
+.update-check {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(47, 209, 150, 0.3);
+  animation: checkPop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes checkPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.update-done-panel h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.update-done-panel p {
+  font-size: 0.85rem;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.update-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.update-build {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.update-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+@media (max-width: 520px) {
+  .update-modal { padding: 20px 18px 16px; }
+  .update-foot { flex-direction: column; align-items: stretch; }
+  .update-build { text-align: center; }
+  .update-btns { justify-content: flex-end; }
+}
+
 </style>
 </head>
 <body>
@@ -2717,7 +2985,7 @@ footer {
 <footer>
   <div class="footer-inner">
     <span>© <span id="year"></span> KNK · Max Typer. All rights reserved.</span>
-    <span>Local-first typing studio · Zero data leaves your browser.</span>
+    <button class="version-pill" id="versionBadge" type="button" title="Software Update &amp; Release Notes"><i class="version-dot"></i><span>Max Typer 27.0.1</span></button>
   </div>
 </footer>
 
@@ -2760,6 +3028,10 @@ footer {
       </div>
     </div>
     <div class="setting-row">
+      <div><b>Software Update</b><span id="setUpdateMeta">Max Typer 27.0.1 (Build 27A104)</span></div>
+      <button class="btn btn-sm" id="checkUpdateBtn" type="button">What's New</button>
+    </div>
+    <div class="setting-row">
       <div><b>Reset Data</b><span>Clear all local progress and certificates.</span></div>
       <button class="btn btn-sm btn-danger" id="resetBtn">Reset</button>
     </div>
@@ -2780,6 +3052,88 @@ footer {
     </div>
     <div class="cert-canvas-wrap">
       <canvas id="certModalCanvas" width="1200" height="850"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Software Update Modal (Max Typer 27.0.1) -->
+<div class="modal-backdrop" id="updateModal" hidden>
+  <div class="modal update-modal" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+    <div class="update-hero">
+      <div class="update-squircle" aria-hidden="true">
+        <b>MT</b>
+        <small>27.0.1</small>
+      </div>
+      <div class="update-heading">
+        <div class="update-kicker" id="updateKicker">Software Update</div>
+        <h2 id="updateTitle">Max Typer 27.0.1</h2>
+        <div class="update-meta" id="updateMeta">December 2026 · Built by KNK · Ready to install</div>
+      </div>
+      <button class="icon-btn" id="updateCloseX" aria-label="Close update window" style="align-self:flex-start;">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="updateReadyState">
+      <div class="update-preserve" id="updatePreserve">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span id="updatePreserveText">Your stars, levels, history &amp; certificates stay completely safe.</span>
+      </div>
+
+      <div class="update-notes">
+        <div class="update-notes-title">What's New in 27.0.1</div>
+        <ul class="update-list">
+          <li>
+            <span class="update-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span>
+            <div><b>Carbon &amp; Alabaster Redesign</b><span>Instant-start Home screen with refined Dark &amp; Light themes and zero clutter.</span></div>
+          </li>
+          <li>
+            <span class="update-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg></span>
+            <div><b>Smooth Caret &amp; Mechanical Audio</b><span>Sliding cursor (Line, Block, Bar), combo streaks, and 3 synthesized keystroke sound packs.</span></div>
+          </li>
+          <li>
+            <span class="update-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div><b>4-Chapter Level Rush</b><span>100 levels grouped by stage with live robot race delta, per-level WPM bests, and finger-color keyboard.</span></div>
+          </li>
+          <li>
+            <span class="update-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg></span>
+            <div><b>Highway Racer &amp; Sky Snap 2.0</b><span>15s blitz mode, 30 Indian legends facts, animated sky clouds, feather bursts, and 3 bird difficulties.</span></div>
+          </li>
+          <li>
+            <span class="update-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-6"/></svg></span>
+            <div><b>Speed Market &amp; Engraved Certificates</b><span>Interactive candlestick chart, weak-key heatmap, JSON backup, and Classic Ivory / Obsidian Gold awards.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="updateInstallState" class="update-progress-wrap" hidden>
+      <div style="font-family:var(--font-display);font-weight:600;font-size:0.98rem;" id="installHeadline">Installing Max Typer 27.0.1…</div>
+      <div class="update-track"><div class="update-fill" id="updateFill"></div></div>
+      <div class="update-step-row">
+        <span id="updateStepLabel">Preparing update…</span>
+        <span id="updatePct">0%</span>
+      </div>
+    </div>
+
+    <div id="updateDoneState" class="update-done-panel" hidden>
+      <div class="update-check">
+        <svg class="ico ico-lg" viewBox="0 0 24 24" style="stroke-width:2.5;"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>Max Typer is up to date</h3>
+      <p>You're running Max Typer 27.0.1 (Build 27A104). Enjoy the upgrade!</p>
+    </div>
+
+    <div class="update-foot">
+      <span class="update-build">Version 27.0.1 · Build 27A104</span>
+      <div class="update-btns" id="updateBtnsReady">
+        <button class="btn btn-ghost btn-sm" id="updateLaterBtn" type="button">Not Now</button>
+        <button class="btn btn-primary" id="updateNowBtn" type="button">Update Now</button>
+      </div>
+      <div class="update-btns" id="updateBtnsDone" hidden>
+        <button class="btn btn-ghost btn-sm" id="updateReplayBtn" type="button">View Release Notes</button>
+        <button class="btn btn-primary" id="updateDoneBtn" type="button">Get Started</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3260,8 +3614,8 @@ function openMenu(nextMode = mode) {
     document.querySelectorAll('#timeSeg button').forEach(b => b.classList.toggle('on', +b.dataset.sec === selectedSecs));
 
     const tiers = isWords
-      ? [['Gold','50+ WPM · 95%','gold'],['Silver','35+ WPM · 92%','silver'],['Bronze','20+ WPM · 88%','bronze']]
-      : [['Gold','35+ WPM · 92%','gold'],['Silver','25+ WPM · 88%','silver'],['Bronze','15+ WPM · 80%','bronze']];
+      ? [['Gold','40+ WPM · 95%','gold'],['Silver','25+ WPM · 92%','silver'],['Bronze','15+ WPM · 88%','bronze']]
+      : [['Gold','30+ WPM · 92%','gold'],['Silver','20+ WPM · 88%','silver'],['Bronze','12+ WPM · 80%','bronze']];
     $('medalRow').innerHTML = tiers.map(([t, r, cls]) => `
       <div class="medal-tier">
         <span class="medal-dot medal-${cls}">${t[0]}</span>
@@ -3717,7 +4071,7 @@ function finishRun() {
   recordHardWords();
   weakKeys = Object.keys(run.miss).sort((a, b) => run.miss[b] - run.miss[a]).slice(0, 4);
 
-  const goals = mode === 'sentences' ? [[92,35],[88,25],[80,15]] : [[95,50],[92,35],[88,20]];
+  const goals = mode === 'sentences' ? [[92,30],[88,20],[80,12]] : [[95,40],[92,25],[88,15]];
   const gIdx = goals.findIndex(([a, w]) => m.acc >= a && m.wpm >= w);
   const grade = ['Gold','Silver','Bronze'][gIdx] || 'Participation';
 
@@ -4609,6 +4963,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!$('settingsModal').hidden) { $('settingsModal').hidden = true; return; }
     if (!$('certModal').hidden) { $('certModal').hidden = true; return; }
+    if (!$('updateModal').hidden && !installingUpdate) { closeUpdateModal(true); return; }
     if (document.body.classList.contains('drawer-open')) { closeDrawer(); return; }
     if (activeView === 'play') { openMenu(mode); return; }
   }
@@ -4622,6 +4977,153 @@ addEventListener('keydown', e => {
   }
 });
 
+/* ==========================================================================
+   MACOS-STYLE SOFTWARE UPDATE CONTROLLER (MAX TYPER 27.0.1)
+   ========================================================================== */
+const APP_VERSION = '27.0.1';
+const APP_BUILD = '27A104';
+let installingUpdate = false;
+let installTimer = null;
+
+function hasInstalledUpdate() {
+  return store.get('mt-seen-version', '') === APP_VERSION;
+}
+
+function syncUpdateBadges() {
+  const installed = hasInstalledUpdate();
+  $('settingsBtn').classList.toggle('has-badge', !installed);
+  $('versionBadge').classList.toggle('has-update', !installed);
+  $('versionBadge').innerHTML = `<i class="version-dot"></i><span>${installed ? 'Max Typer ' + APP_VERSION : 'Update ' + APP_VERSION}</span>`;
+  $('setUpdateMeta').textContent = installed
+    ? `Up to date · Max Typer ${APP_VERSION} (${APP_BUILD})`
+    : `Update ready · Max Typer ${APP_VERSION}`;
+  $('checkUpdateBtn').textContent = installed ? "What's New" : 'Update Now';
+}
+
+function buildPreserveSummary() {
+  const lvls = Object.keys(state.stars).length;
+  const certs = state.certs.length;
+  const rounds = state.history.length;
+  if (!lvls && !certs && !rounds) {
+    return 'Zero setup needed — all progress saves privately in your browser.';
+  }
+  const parts = [];
+  if (lvls) parts.push(`${lvls} level${lvls === 1 ? '' : 's'}`);
+  if (certs) parts.push(`${certs} certificate${certs === 1 ? '' : 's'}`);
+  if (rounds) parts.push(`${rounds} speed round${rounds === 1 ? '' : 's'}`);
+  return `Safe upgrade — preserving your ${parts.join(', ')}.`;
+}
+
+function openUpdateModal(view = 'ready') {
+  installingUpdate = false;
+  clearInterval(installTimer);
+  $('updatePreserveText').textContent = buildPreserveSummary();
+  const already = hasInstalledUpdate();
+  $('updateCloseX').hidden = false;
+
+  if (view === 'ready') {
+    $('updateKicker').className = 'update-kicker';
+    $('updateKicker').textContent = already ? 'Release Notes' : 'Software Update Available';
+    $('updateMeta').textContent = already
+      ? 'Installed · December 2026 · Built by KNK'
+      : 'December 2026 · Built by KNK · Ready to install';
+    $('updateReadyState').hidden = false;
+    $('updateInstallState').hidden = true;
+    $('updateDoneState').hidden = true;
+    $('updateBtnsReady').hidden = false;
+    $('updateBtnsDone').hidden = true;
+    $('updateNowBtn').textContent = already ? 'Done' : 'Update Now';
+    $('updateLaterBtn').hidden = already;
+  } else if (view === 'done') {
+    $('updateKicker').className = 'update-kicker done';
+    $('updateKicker').textContent = 'Up to Date';
+    $('updateMeta').textContent = `Installed · Version ${APP_VERSION} (${APP_BUILD})`;
+    $('updateReadyState').hidden = true;
+    $('updateInstallState').hidden = true;
+    $('updateDoneState').hidden = false;
+    $('updateBtnsReady').hidden = true;
+    $('updateBtnsDone').hidden = false;
+  }
+  $('updateModal').hidden = false;
+}
+
+function closeUpdateModal(defer = false) {
+  if (installingUpdate) return;
+  $('updateModal').hidden = true;
+  if (defer && !hasInstalledUpdate()) {
+    toast('Update 27.0.1 is waiting in the footer or Settings.');
+  }
+  syncUpdateBadges();
+}
+
+function runUpdateInstall() {
+  if (hasInstalledUpdate()) {
+    closeUpdateModal(false);
+    return;
+  }
+  installingUpdate = true;
+  $('updateCloseX').hidden = true;
+  $('updateKicker').className = 'update-kicker';
+  $('updateKicker').textContent = 'Installing Update';
+  $('updateMeta').textContent = 'This only takes a moment…';
+  $('updateReadyState').hidden = true;
+  $('updateInstallState').hidden = false;
+  $('updateDoneState').hidden = true;
+  $('updateBtnsReady').hidden = true;
+  $('updateBtnsDone').hidden = true;
+
+  const steps = [
+    [18, 'Downloading Max Typer 27.0.1…'],
+    [46, 'Upgrading typing engine & smooth caret…'],
+    [76, 'Preserving your stars, history & certificates…'],
+    [94, 'Finalizing Max Typer 27.0.1…'],
+    [100, 'Complete']
+  ];
+  let pct = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tickMs = reduced ? 40 : 55;
+  const inc = reduced ? 25 : 2.6;
+
+  $('updateFill').style.width = '0%';
+  $('updatePct').textContent = '0%';
+  $('updateStepLabel').textContent = steps[0][1];
+
+  installTimer = setInterval(() => {
+    pct = Math.min(100, pct + inc);
+    const rounded = Math.round(pct);
+    $('updateFill').style.width = rounded + '%';
+    $('updatePct').textContent = rounded + '%';
+    const cur = steps.find(([threshold]) => pct <= threshold) || steps[steps.length - 1];
+    $('updateStepLabel').textContent = cur[1];
+
+    if (pct >= 100) {
+      clearInterval(installTimer);
+      setTimeout(() => {
+        installingUpdate = false;
+        store.set('mt-seen-version', APP_VERSION);
+        syncUpdateBadges();
+        openUpdateModal('done');
+        playChime('win');
+        celebrate();
+      }, reduced ? 80 : 280);
+    }
+  }, tickMs);
+}
+
+$('versionBadge').onclick = () => openUpdateModal(hasInstalledUpdate() ? 'done' : 'ready');
+$('checkUpdateBtn').onclick = () => {
+  $('settingsModal').hidden = true;
+  openUpdateModal('ready');
+};
+$('updateLaterBtn').onclick = () => closeUpdateModal(true);
+$('updateCloseX').onclick = () => closeUpdateModal(!hasInstalledUpdate());
+$('updateNowBtn').onclick = runUpdateInstall;
+$('updateDoneBtn').onclick = () => closeUpdateModal(false);
+$('updateReplayBtn').onclick = () => openUpdateModal('ready');
+$('updateModal').addEventListener('click', e => {
+  if (e.target === $('updateModal') && !installingUpdate) closeUpdateModal(!hasInstalledUpdate());
+});
+
 /* Boot */
 $('year').textContent = new Date().getFullYear();
 applyTheme(document.documentElement.dataset.theme || 'dark');
@@ -4629,6 +5131,10 @@ applySoundUI();
 applyKeysUI();
 applyCaretUI();
 renderHome();
+syncUpdateBadges();
+if (!hasInstalledUpdate()) {
+  setTimeout(() => { if ($('settingsModal').hidden && $('certModal').hidden) openUpdateModal('ready'); }, 450);
+}
 
 // Redraw certificate canvas once display serif/sans fonts load
 if (document.fonts && document.fonts.ready) {
